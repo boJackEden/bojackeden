@@ -175,15 +175,26 @@
       <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-muted);">
         I own product features end-to-end — from roadmapping and React Native mobile apps to backend APIs, Postgres, and React web consoles. Before software, I studied chemistry, tended bar, and
         <button type="button" class="story-trigger font-inherit text-left" data-drawer="rockstar">took a shot at being a rockstar</button>.
-        Outside of work, I’ve restored a
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="cars">’65 Impala &amp; ’79 Fiat Spider</button>,
-        started
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="tattoos">home tattooing</button>
-        during the pandemic, taken up
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="flying">flying</button>,
+      </p>
+
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-muted);">
+        Because I spend so much of work in front of a screen, outside of work I am a Luddite. My personal projects include
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="cooking">cooking</button>,
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="gardening">gardening</button>,
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="tattoos">home tattooing</button>,
         and
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="italy">moved to Italy</button>
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="construction">construction projects on my house or friends’ homes</button>.
+        I have restored a few cars, the current project being a
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="cars">’79 Fiat Spider</button>.
+        I
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="flying">learned to fly</button>
+        to overcome my lifelong fear of flying and to make the most of our time in
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="italy">Italy</button>
         with my wife and cat.
+      </p>
+
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-muted);">
+        I find deep fulfillment in dismantling the boundaries between things I consume and things I can create, maintain, or do myself.
       </p>
 
 
@@ -488,6 +499,48 @@
             </div>
           </div>`
       },
+      cooking: {
+        eyebrow: 'Off the Screen',
+        title: 'Cooking & baking',
+        copy: 'Amateur chef and baker — whether it’s sourdough, pasta after 9pm in Rome, or cooking for a terrace full of friends.',
+        media: `
+          <div class="rounded-lg border border-dashed p-6 text-center text-xs font-mono-clean" style="background-color: var(--paper); border-color: var(--border); color: var(--ink-faint);">
+            Carousel ready — drop photos into images/cooking/
+          </div>`
+      },
+      gardening: {
+        eyebrow: '',
+        title: 'Gardening',
+        copy: 'Over the last decade I have kept many gardens. Our urban garden in Oakland produced food all year long. Many summers in a row we planted a garden in Kenwood, CA and lived in a trailer next to it a few days out of the week. We would cook outside and eat next to the plants to cosplay as pioneers. Wherever we live we always plant something to eat, even if it’s just a pot of herbs.',
+        photos: [
+          { src: 'images/gardening/garden-05.jpg', caption: 'Kenwood Garden' },
+          { src: 'images/gardening/garden-06.jpg', caption: 'Kenwood Garden' },
+          { src: 'images/gardening/garden-01.jpg', caption: 'Kenwood Garden' },
+          { src: 'images/gardening/garden-02.jpg', caption: 'Kenwood Garden' },
+          { src: 'images/gardening/garden-03.jpg', caption: 'Dinner in the garden' },
+          { src: 'images/gardening/garden-07.jpg', caption: 'Kenwood Garden' },
+          { src: 'images/gardening/garden-10.jpg', caption: 'Kenwood Garden' },
+          { src: 'images/gardening/garden-16.jpg', caption: 'Urban Garden: Oakland' },
+          { src: 'images/gardening/garden-12.jpg', caption: 'Urban Garden: Oakland' },
+          { src: 'images/gardening/garden-13.jpg', caption: 'Urban Garden: Oakland' },
+          { src: 'images/gardening/garden-14.jpg', caption: 'Urban Garden: Oakland' },
+          { src: 'images/gardening/garden-15.jpg', caption: 'Urban Garden: Oakland' },
+          { src: 'images/gardening/garden-11.jpg', caption: 'Urban Garden: Oakland' },
+          { src: 'images/gardening/garden-19.jpg', caption: 'Urban Garden: Oakland' },
+          { src: 'images/gardening/garden-18.jpg', caption: 'Herb Garden: Rome' },
+          { src: 'images/gardening/garden-17.jpg', caption: 'Herb Garden: Rome' },
+          { src: 'images/gardening/garden-08.jpg', caption: 'Urban Garden: Sebastopol' }
+        ]
+      },
+      construction: {
+        eyebrow: 'Table Saw & Drywall',
+        title: 'Construction projects on my house or friends’ homes',
+        copy: 'From gutting a falling-apart Sebastopol bathroom to helping friends build things out — if it needs framing, tiling, or wiring, I’m in.',
+        media: `
+          <div class="rounded-lg border border-dashed p-6 text-center text-xs font-mono-clean" style="background-color: var(--paper); border-color: var(--border); color: var(--ink-faint);">
+            Carousel ready — drop photos into images/construction/
+          </div>`
+      },
       cars: {
         eyebrow: 'Engine to Headliner',
         title: '’65 Chevy Impala & ’79 Fiat Spider',
@@ -503,15 +556,23 @@
           </div>`
       },
       tattoos: {
-        eyebrow: 'Pandemic Craft',
+        eyebrow: '',
         title: 'Home tattooing',
-        copy: 'Picked up tattooing at home during the pandemic — turns out steady hands, clean linework, and patience carry over nicely.',
-        media: `
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono-clean" style="color: var(--ink-faint);">
-            <div class="aspect-square rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">Tattoo photo 1</div>
-            <div class="aspect-square rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">Tattoo photo 2</div>
-            <div class="aspect-square rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">Tattoo photo 3</div>
-          </div>`
+        copy: 'Picked up tattooing at home during the pandemic.',
+        photos: [
+          { src: 'images/tattoos/tattoo-06.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-02.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-03.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-04.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-12.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-07.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-08.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-09.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-11.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-05.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-10.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-01.jpg', caption: '' }
+        ]
       },
       flying: {
         eyebrow: 'Conquering Fear',
@@ -561,9 +622,11 @@
         activeKey = key;
         const item = drawerData[key];
         drawerEyebrow.textContent = item.eyebrow;
+        drawerEyebrow.classList.toggle('hidden', !item.eyebrow);
         drawerTitle.textContent = item.title;
         drawerCopy.textContent = item.copy;
-        drawerMedia.innerHTML = item.media;
+        drawerMedia.innerHTML = item.photos ? renderPhotoCarousel(item.photos, item.media || '') : (item.media || '');
+        if (item.photos) initPhotoCarousel(item.photos);
         if (key === 'rockstar') {
           initLowerDiamondPlayers();
           initSpotifyPlayers();
@@ -571,6 +634,77 @@
         triggers.forEach(t => t.classList.toggle('active', t.dataset.drawer === key));
         drawer.classList.add('open');
       });
+    });
+
+    // Reusable Photo Carousel (supports optional captions per slide)
+    let carouselIdx = 0;
+    let carouselPhotos = [];
+
+    function renderPhotoCarousel(photos, extraHtml = '') {
+      return `
+        <div class="space-y-3">
+          <div class="relative rounded-lg overflow-hidden border bg-[#181513] aspect-[4/3] flex items-center justify-center" style="border-color: var(--border);">
+            <img id="car-img" src="${photos[0].src}" alt="${photos[0].caption || 'Photo 1'}" class="w-full h-full object-contain transition-opacity duration-200" />
+            <div id="car-caption" class="${photos[0].caption ? '' : 'hidden'} pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-white text-xs sm:text-sm shadow-xl max-w-[85%] text-center drop-shadow-md">${photos[0].caption || ''}</div>
+            ${photos.length > 1 ? `
+              <button id="car-prev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#1F1B18] shadow-md flex items-center justify-center text-sm cursor-pointer transition-transform hover:scale-105">←</button>
+              <button id="car-next" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#1F1B18] shadow-md flex items-center justify-center text-sm cursor-pointer transition-transform hover:scale-105">→</button>
+            ` : ''}
+          </div>
+          ${photos.length > 1 ? `
+            <div class="flex items-center justify-end px-0.5">
+              <span id="car-counter" class="text-[11px] font-mono-clean" style="color: var(--ink-faint);">1 / ${photos.length}</span>
+            </div>
+          ` : ''}
+          ${photos.length > 1 ? `
+            <div id="car-thumbs" class="flex gap-2 overflow-x-auto pb-1">
+              ${photos.map((p, i) => `
+                <button type="button" data-car-idx="${i}" class="car-thumb w-12 h-12 shrink-0 rounded-md overflow-hidden border-2 cursor-pointer transition-opacity" style="border-color: ${i === 0 ? 'var(--terracotta)' : 'var(--border)'}; opacity: ${i === 0 ? '1' : '0.55'};">
+                  <img src="${p.src}" alt="" class="w-full h-full object-cover" loading="lazy" />
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${extraHtml}
+        </div>`;
+    }
+
+    function showCarouselSlide(newIdx) {
+      if (!carouselPhotos.length) return;
+      carouselIdx = (newIdx + carouselPhotos.length) % carouselPhotos.length;
+      const item = carouselPhotos[carouselIdx];
+      const img = document.getElementById('car-img');
+      const cap = document.getElementById('car-caption');
+      const cnt = document.getElementById('car-counter');
+      if (img) {
+        img.src = item.src;
+        img.alt = item.caption || `Photo ${carouselIdx + 1}`;
+      }
+      if (cap) {
+        cap.textContent = item.caption || '';
+        cap.classList.toggle('hidden', !item.caption);
+      }
+      if (cnt) cnt.textContent = `${carouselIdx + 1} / ${carouselPhotos.length}`;
+      document.querySelectorAll('.car-thumb').forEach((b, i) => {
+        b.style.borderColor = i === carouselIdx ? 'var(--terracotta)' : 'var(--border)';
+        b.style.opacity = i === carouselIdx ? '1' : '0.55';
+      });
+    }
+
+    function initPhotoCarousel(photos) {
+      carouselIdx = 0;
+      carouselPhotos = photos;
+      document.getElementById('car-prev')?.addEventListener('click', () => showCarouselSlide(carouselIdx - 1));
+      document.getElementById('car-next')?.addEventListener('click', () => showCarouselSlide(carouselIdx + 1));
+      document.querySelectorAll('.car-thumb').forEach(btn => {
+        btn.addEventListener('click', () => showCarouselSlide(parseInt(btn.dataset.carIdx, 10)));
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!activeKey || !drawerData[activeKey]?.photos) return;
+      if (e.key === 'ArrowLeft') showCarouselSlide(carouselIdx - 1);
+      if (e.key === 'ArrowRight') showCarouselSlide(carouselIdx + 1);
     });
 
     // Smooth absolute-geometry stage + lazy-mount YouTube player
