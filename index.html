@@ -426,19 +426,24 @@
             </div>
 
             <!-- Lower Diamond Music Videos -->
-            <div class="space-y-2">
-              <div class="text-[11px] font-mono-clean uppercase tracking-wider" style="color: var(--ink-faint);">
-                Lower Diamond — Music Videos I Shot, Directed &amp; Edited
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-[11px] font-mono-clean uppercase tracking-wider" style="color: var(--ink-faint);">
+                  Lower Diamond — Music Videos I Shot, Directed &amp; Edited
+                </div>
+                <button id="ld-reset-btn" type="button" class="hidden text-[11px] font-mono-clean px-2 py-0.5 rounded border cursor-pointer hover:border-[#AE472F]" style="border-color: var(--border); color: var(--terracotta);">
+                  Collapse ×
+                </button>
               </div>
-              <div class="grid sm:grid-cols-3 gap-3">
-                <div class="aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);">
-                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/DHngtxzAmDg" title="Lower Diamond Video I" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <div id="ld-video-grid" class="grid grid-cols-1 sm:grid-cols-6 gap-3">
+                <div class="ld-video-card sm:col-span-2 aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);" data-idx="0">
+                  <iframe id="ld-yt-0" class="w-full h-full" src="https://www.youtube.com/embed/DHngtxzAmDg?enablejsapi=1&rel=0" title="Lower Diamond Video I" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
-                <div class="aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);">
-                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/Xtaj05uQCrs" title="Lower Diamond Video II" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="ld-video-card sm:col-span-2 aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);" data-idx="1">
+                  <iframe id="ld-yt-1" class="w-full h-full" src="https://www.youtube.com/embed/Xtaj05uQCrs?enablejsapi=1&rel=0" title="Lower Diamond Video II" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
-                <div class="aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);">
-                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/k586NkYsJxk" title="Lower Diamond Video III" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <div class="ld-video-card sm:col-span-2 aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);" data-idx="2">
+                  <iframe id="ld-yt-2" class="w-full h-full" src="https://www.youtube.com/embed/k586NkYsJxk?enablejsapi=1&rel=0" title="Lower Diamond Video III" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </div>
               </div>
             </div>
@@ -514,10 +519,109 @@
         drawerTitle.textContent = item.title;
         drawerCopy.textContent = item.copy;
         drawerMedia.innerHTML = item.media;
+        if (key === 'rockstar') initLowerDiamondPlayers();
         triggers.forEach(t => t.classList.toggle('active', t.dataset.drawer === key));
         drawer.classList.add('open');
       });
     });
+
+    // YouTube IFrame API + FLIP animation for Lower Diamond videos
+    let ytPlayers = [];
+    let activeVideoIdx = null;
+    let ytApiLoaded = false;
+
+    function flipVideoGrid(targetIdx) {
+      const cards = Array.from(document.querySelectorAll('.ld-video-card'));
+      const resetBtn = document.getElementById('ld-reset-btn');
+      if (!cards.length) return;
+
+      // First: capture current rects
+      const firstRects = cards.map(c => c.getBoundingClientRect());
+
+      activeVideoIdx = targetIdx;
+      cards.forEach((card, i) => {
+        card.classList.remove('sm:col-span-2', 'sm:col-span-3', 'sm:col-span-6', 'order-first');
+        if (targetIdx === null) {
+          card.classList.add('sm:col-span-2');
+        } else if (i === targetIdx) {
+          card.classList.add('sm:col-span-6', 'order-first');
+        } else {
+          card.classList.add('sm:col-span-3');
+        }
+      });
+      if (resetBtn) resetBtn.classList.toggle('hidden', targetIdx === null);
+
+      // Last + Invert
+      cards.forEach((card, i) => {
+        const last = card.getBoundingClientRect();
+        const first = firstRects[i];
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+        const sx = first.width / last.width;
+        const sy = first.height / last.height;
+        card.style.transition = 'none';
+        card.style.transformOrigin = 'top left';
+        card.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+      });
+
+      // Force reflow & Play
+      document.body.offsetHeight;
+      cards.forEach(card => {
+        card.style.transition = 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1)';
+        card.style.transform = 'none';
+      });
+    }
+
+    function bindYtPlayers() {
+      if (!window.YT || !window.YT.Player) return;
+      ytPlayers = [0, 1, 2].map(idx => {
+        const el = document.getElementById(`ld-yt-${idx}`);
+        if (!el) return null;
+        return new YT.Player(el, {
+          events: {
+            onStateChange: (e) => {
+              if (e.data === YT.PlayerState.PLAYING) {
+                ytPlayers.forEach((p, pIdx) => {
+                  if (p && pIdx !== idx && typeof p.pauseVideo === 'function') p.pauseVideo();
+                });
+                if (activeVideoIdx !== idx) flipVideoGrid(idx);
+              } else if ((e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) && activeVideoIdx === idx) {
+                // Slight delay so switching videos or scrubbing doesn't flash-collapse
+                setTimeout(() => {
+                  const p = ytPlayers[idx];
+                  if (p && typeof p.getPlayerState === 'function') {
+                    const st = p.getPlayerState();
+                    if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING && activeVideoIdx === idx) {
+                      flipVideoGrid(null);
+                    }
+                  }
+                }, 180);
+              }
+            }
+          }
+        });
+      });
+    }
+
+    function initLowerDiamondPlayers() {
+      activeVideoIdx = null;
+      const resetBtn = document.getElementById('ld-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          ytPlayers.forEach(p => { if (p && typeof p.pauseVideo === 'function') p.pauseVideo(); });
+          flipVideoGrid(null);
+        });
+      }
+      if (window.YT && window.YT.Player) {
+        bindYtPlayers();
+      } else if (!ytApiLoaded) {
+        ytApiLoaded = true;
+        window.onYouTubeIframeAPIReady = bindYtPlayers;
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    }
 
     document.getElementById('drawer-close').addEventListener('click', closeDrawer);
 
