@@ -6,6 +6,7 @@
   <title>Eden Mazzola — Senior Full-Stack &amp; Mobile Engineer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="images/blur-map.js"></script>
   <style>
     :root {
       --paper: #FAF7F2;
@@ -700,19 +701,77 @@
       });
     });
 
-    // Reusable Photo Carousel (supports optional captions per slide)
+    // Reusable Photo Carousel (LQIP blur-up + decode fade-in + tiny thumbnails + adjacent preload)
     let carouselIdx = 0;
     let carouselPhotos = [];
+    let slideReqId = 0;
+    const preloadedSet = new Set();
+
+    function getThumbSrc(src) {
+      return src.replace(/\/([^/]+)$/, '/thumbs/$1');
+    }
+
+    function getBlurSrc(src) {
+      return (window.PHOTO_BLUR && window.PHOTO_BLUR[src]) || getThumbSrc(src);
+    }
+
+    function preloadAdjacentSlides(idx) {
+      if (carouselPhotos.length < 2) return;
+      [idx + 1, idx - 1].forEach(rawIdx => {
+        const target = (rawIdx + carouselPhotos.length) % carouselPhotos.length;
+        const src = carouselPhotos[target].src;
+        if (preloadedSet.has(src)) return;
+        preloadedSet.add(src);
+        const loader = new Image();
+        loader.src = src;
+      });
+    }
+
+    function loadMainSlideImage(src, altText) {
+      const img = document.getElementById('car-img');
+      const blur = document.getElementById('car-blur');
+      if (!img) return;
+      const myReq = ++slideReqId;
+
+      if (blur) {
+        blur.src = getBlurSrc(src);
+        blur.classList.remove('opacity-0');
+      }
+
+      img.classList.remove('opacity-100');
+      img.classList.add('opacity-0');
+      img.alt = altText;
+
+      const reveal = () => {
+        if (myReq !== slideReqId) return;
+        img.classList.remove('opacity-0');
+        img.classList.add('opacity-100');
+      };
+
+      img.onload = () => {
+        if (typeof img.decode === 'function') {
+          img.decode().then(reveal, reveal);
+        } else {
+          reveal();
+        }
+      };
+      img.src = src;
+      if (img.complete && img.naturalWidth > 0) {
+        reveal();
+      }
+    }
 
     function renderPhotoCarousel(photos, extraHtml = '') {
+      const firstBlur = getBlurSrc(photos[0].src);
       return `
         <div class="space-y-3">
           <div class="relative rounded-lg overflow-hidden border bg-[#181513] aspect-[4/3] flex items-center justify-center" style="border-color: var(--border);">
-            <img id="car-img" src="${photos[0].src}" alt="${photos[0].caption || 'Photo 1'}" class="w-full h-full object-contain transition-opacity duration-200" />
-            <div id="car-caption" class="${photos[0].caption ? '' : 'hidden'} pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-white text-xs sm:text-sm shadow-xl max-w-[85%] text-center drop-shadow-md">${photos[0].caption || ''}</div>
+            <img id="car-blur" src="${firstBlur}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-contain scale-105 blur-xl pointer-events-none transition-opacity duration-300" />
+            <img id="car-img" src="${photos[0].src}" alt="${photos[0].caption || 'Photo 1'}" class="relative z-10 w-full h-full object-contain opacity-0 transition-opacity duration-300" />
+            <div id="car-caption" class="${photos[0].caption ? '' : 'hidden'} z-20 pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-white text-xs sm:text-sm shadow-xl max-w-[85%] text-center drop-shadow-md">${photos[0].caption || ''}</div>
             ${photos.length > 1 ? `
-              <button id="car-prev" type="button" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#1F1B18] shadow-md flex items-center justify-center text-sm cursor-pointer transition-transform hover:scale-105">←</button>
-              <button id="car-next" type="button" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#1F1B18] shadow-md flex items-center justify-center text-sm cursor-pointer transition-transform hover:scale-105">→</button>
+              <button id="car-prev" type="button" aria-label="Previous photo" class="z-20 absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#1F1B18] shadow-md flex items-center justify-center text-sm cursor-pointer transition-transform hover:scale-105">←</button>
+              <button id="car-next" type="button" aria-label="Next photo" class="z-20 absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-[#1F1B18] shadow-md flex items-center justify-center text-sm cursor-pointer transition-transform hover:scale-105">→</button>
             ` : ''}
           </div>
           ${photos.length > 1 ? `
@@ -723,8 +782,8 @@
           ${photos.length > 1 ? `
             <div id="car-thumbs" class="flex gap-2 overflow-x-auto pb-1">
               ${photos.map((p, i) => `
-                <button type="button" data-car-idx="${i}" class="car-thumb w-12 h-12 shrink-0 rounded-md overflow-hidden border-2 cursor-pointer transition-opacity" style="border-color: ${i === 0 ? 'var(--terracotta)' : 'var(--border)'}; opacity: ${i === 0 ? '1' : '0.55'};">
-                  <img src="${p.src}" alt="" class="w-full h-full object-cover" loading="lazy" />
+                <button type="button" data-car-idx="${i}" class="car-thumb w-12 h-12 shrink-0 rounded-md overflow-hidden border-2 cursor-pointer transition-opacity bg-[#26211D]" style="border-color: ${i === 0 ? 'var(--terracotta)' : 'var(--border)'}; opacity: ${i === 0 ? '1' : '0.55'};">
+                  <img src="${getThumbSrc(p.src)}" alt="" class="w-full h-full object-cover" loading="lazy" />
                 </button>
               `).join('')}
             </div>
@@ -737,13 +796,9 @@
       if (!carouselPhotos.length) return;
       carouselIdx = (newIdx + carouselPhotos.length) % carouselPhotos.length;
       const item = carouselPhotos[carouselIdx];
-      const img = document.getElementById('car-img');
       const cap = document.getElementById('car-caption');
       const cnt = document.getElementById('car-counter');
-      if (img) {
-        img.src = item.src;
-        img.alt = item.caption || `Photo ${carouselIdx + 1}`;
-      }
+      loadMainSlideImage(item.src, item.caption || `Photo ${carouselIdx + 1}`);
       if (cap) {
         cap.textContent = item.caption || '';
         cap.classList.toggle('hidden', !item.caption);
@@ -753,11 +808,14 @@
         b.style.borderColor = i === carouselIdx ? 'var(--terracotta)' : 'var(--border)';
         b.style.opacity = i === carouselIdx ? '1' : '0.55';
       });
+      preloadAdjacentSlides(carouselIdx);
     }
 
     function initPhotoCarousel(photos) {
       carouselIdx = 0;
       carouselPhotos = photos;
+      loadMainSlideImage(photos[0].src, photos[0].caption || 'Photo 1');
+      preloadAdjacentSlides(0);
       document.getElementById('car-prev')?.addEventListener('click', () => showCarouselSlide(carouselIdx - 1));
       document.getElementById('car-next')?.addEventListener('click', () => showCarouselSlide(carouselIdx + 1));
       document.querySelectorAll('.car-thumb').forEach(btn => {
