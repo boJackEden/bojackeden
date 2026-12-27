@@ -149,7 +149,7 @@
       <nav class="flex items-center gap-5 text-xs sm:text-sm" style="color: var(--ink-muted);">
         <a href="#work" class="hover:text-[#AE472F] transition-colors">Work</a>
         <a href="#how-i-work" class="hover:text-[#AE472F] transition-colors">How I Work</a>
-        <a href="#off-clock" class="hover:text-[#AE472F] transition-colors">Ask Me About</a>
+        <a href="#interview-questions" class="hover:text-[#AE472F] transition-colors">FAQ</a>
         <a href="mailto:mazzolaeden@gmail.com" class="px-3 py-1 rounded-md text-xs font-medium text-white transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
           Email
         </a>
@@ -393,41 +393,53 @@
       </div>
     </section>
 
-    <!-- ASK ME ABOUT (The Fun & Twinkle) -->
-    <section id="off-clock" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
+    <!-- COMMON INTERVIEW QUESTIONS -->
+    <section id="interview-questions" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
       <div class="flex items-baseline justify-between">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Ask Me About</h2>
-        <span class="text-xs" style="color: var(--ink-faint);">Good interview icebreakers</span>
+        <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Common Interview Questions</h2>
+        <span class="text-xs" style="color: var(--ink-faint);">Click any question to read</span>
       </div>
 
-      <div class="grid sm:grid-cols-3 gap-4">
-        <a href="https://bojackeden.com/posts/" target="_blank" class="rounded-xl border p-5 bg-white hover-lift block space-y-2" style="border-color: var(--border);">
-          <div class="text-xl">🥁</div>
-          <div class="font-semibold text-sm">DIY Music Videos</div>
-          <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">Took a shot at being a rockstar. I still have the records and music videos to prove it.</p>
-        </a>
+      <div class="space-y-3">
+        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
+          <summary class="flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm sm:text-base">What have you been working on lately?</span>
+            <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+            Written answer coming soon.
+          </p>
+        </details>
 
-        <a href="https://venividieden.com/" target="_blank" class="rounded-xl border p-5 bg-white hover-lift block space-y-2" style="border-color: var(--border);">
-          <div class="text-xl">🇮🇹</div>
-          <div class="font-semibold text-sm">Veni Vidi Eden</div>
-          <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">My sparse, unfiltered journal of moving to Rome and learning Italian.</p>
-        </a>
+        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
+          <summary class="flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm sm:text-base">What are you looking for in your next role?</span>
+            <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+            Written answer coming soon.
+          </p>
+        </details>
 
-        <div class="rounded-xl border p-5 bg-white hover-lift space-y-2" style="border-color: var(--border);">
-          <div class="text-xl">✈️</div>
-          <div class="font-semibold text-sm">Flying &amp; Old Cars</div>
-          <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">Restored a ’65 Impala &amp; ’79 Fiat Spider, and took up flying to conquer my fear of it.</p>
-        </div>
-      </div>
+        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
+          <summary class="flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm sm:text-base">Would you be willing to relocate or work in-office?</span>
+            <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+            Written answer coming soon.
+          </p>
+        </details>
 
-      <!-- Tiny Icebreaker Roller -->
-      <div class="rounded-xl border p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-color: var(--border);">
-        <p id="prompt-text" class="text-xs sm:text-sm italic" style="color: var(--ink-muted);">
-          “Ask me about conquering my fear of flying — or how restoring a ’79 Fiat compares to debugging React Native.”
-        </p>
-        <button id="roll-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium border cursor-pointer transition-colors hover:border-[#AE472F]" style="background-color: var(--paper); border-color: var(--border); color: var(--terracotta);">
-          ✦ Another prompt
-        </button>
+        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
+          <summary class="flex items-center justify-between gap-4">
+            <span class="font-semibold text-sm sm:text-base">What is your compensation range?</span>
+            <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+            Written answer coming soon.
+          </p>
+        </details>
       </div>
     </section>
 
@@ -1048,20 +1060,6 @@
     }
 
     document.getElementById('drawer-close').addEventListener('click', closeDrawer);
-
-    // Icebreaker prompt roller
-    const prompts = [
-      '“Ask me about conquering my fear of flying — or how restoring a ’79 Fiat compares to debugging React Native.”',
-      '“Ask me what I’d do if I won the lottery tomorrow.”',
-      '“Ask me about shipping offline-first React Native features end-to-end with AI.”',
-      '“Ask me about shooting, directing, and editing DIY music videos for my band.”',
-      '“Ask me about living in Rome and learning Italian at 38.”'
-    ];
-    let pIdx = 0;
-    document.getElementById('roll-btn').addEventListener('click', () => {
-      pIdx = (pIdx + 1) % prompts.length;
-      document.getElementById('prompt-text').textContent = prompts[pIdx];
-    });
   </script>
 </body>
 </html>
