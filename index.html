@@ -99,6 +99,41 @@
     .slide-drawer-inner {
       overflow: hidden;
     }
+
+    /* Smooth absolute stage for Lower Diamond video cards */
+    #ld-stage {
+      position: relative;
+      width: 100%;
+      transition: height 440ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ld-card {
+      position: absolute;
+      transition:
+        left 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        top 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        width 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+      will-change: left, top, width, height;
+    }
+    .ld-card.no-anim {
+      transition: none !important;
+    }
+    .ld-cover {
+      transition: opacity 240ms ease;
+    }
+    @keyframes spinThinker {
+      to { transform: rotate(360deg); }
+    }
+    .ld-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      border-top-color: #FFFFFF;
+      border-radius: 9999px;
+      animation: spinThinker 0.65s linear infinite;
+    }
   </style>
 </head>
 <body class="selection:bg-[#AE472F]/15">
@@ -422,20 +457,33 @@
                 <div class="text-[11px] font-mono-clean uppercase tracking-wider" style="color: var(--ink-faint);">
                   Lower Diamond — Music Videos I Shot, Directed &amp; Edited
                 </div>
-                <button id="ld-reset-btn" type="button" class="hidden text-[11px] font-mono-clean px-2 py-0.5 rounded border cursor-pointer hover:border-[#AE472F]" style="border-color: var(--border); color: var(--terracotta);">
-                  Collapse ×
+                <button id="ld-reset-btn" type="button" class="hidden text-[11px] font-mono-clean px-2.5 py-0.5 rounded border cursor-pointer hover:border-[#AE472F]" style="border-color: var(--border); color: var(--terracotta);">
+                  Stop &amp; Collapse ×
                 </button>
               </div>
-              <div id="ld-video-grid" class="grid grid-cols-1 sm:grid-cols-6 gap-3">
-                <div class="ld-video-card sm:col-span-2 aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);" data-idx="0">
-                  <div id="ld-yt-0" class="w-full h-full"></div>
-                </div>
-                <div class="ld-video-card sm:col-span-2 aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);" data-idx="1">
-                  <div id="ld-yt-1" class="w-full h-full"></div>
-                </div>
-                <div class="ld-video-card sm:col-span-2 aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);" data-idx="2">
-                  <div id="ld-yt-2" class="w-full h-full"></div>
-                </div>
+              <div id="ld-stage">
+                ${[
+                  { id: 'DHngtxzAmDg', title: 'Lower Diamond — Pinot Noir (Red)' },
+                  { id: 'Xtaj05uQCrs', title: 'Lower Diamond — Bridge' },
+                  { id: 'k586NkYsJxk', title: 'Lower Diamond — Pinot Noir (Natural)' }
+                ].map((v, idx) => `
+                  <div class="ld-card rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);" data-idx="${idx}" data-yt="${v.id}">
+                    <div id="ld-mount-${idx}" class="ld-mount absolute inset-0 w-full h-full"></div>
+                    <button type="button" class="ld-cover absolute inset-0 w-full h-full text-left cursor-pointer group focus:outline-none">
+                      <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" class="absolute inset-0 w-full h-full object-cover" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20 group-hover:via-black/15 transition-colors"></div>
+                      <div class="relative z-10 w-full h-full p-2.5 sm:p-3 flex flex-col justify-between text-white">
+                        <div class="flex items-center justify-end">
+                          <span class="ld-status hidden text-[10px] font-mono-clean px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm">Warming up…</span>
+                        </div>
+                        <div class="flex items-center justify-center my-auto">
+                          <div class="ld-icon w-11 h-8 rounded-lg flex items-center justify-center text-xs shadow-lg transition-transform group-hover:scale-110" style="background-color: #DC2626;">▶</div>
+                        </div>
+                        <div class="text-xs font-medium truncate drop-shadow-sm">${v.title}</div>
+                      </div>
+                    </button>
+                  </div>
+                `).join('')}
               </div>
             </div>
           </div>`
@@ -492,6 +540,12 @@
 
     function closeDrawer() {
       activeKey = null;
+      teardownActiveVideo();
+      activeCardIdx = null;
+      if (stageResizeObserver) {
+        stageResizeObserver.disconnect();
+        stageResizeObserver = null;
+      }
       drawer.classList.remove('open');
       triggers.forEach(t => t.classList.remove('active'));
       setTimeout(() => { if (!activeKey) drawerMedia.innerHTML = ''; }, 320);
@@ -519,109 +573,234 @@
       });
     });
 
-    // YouTube IFrame API + FLIP animation for Lower Diamond videos
-    const ldVideoIds = ['DHngtxzAmDg', 'Xtaj05uQCrs', 'k586NkYsJxk'];
-    let ytPlayers = [];
-    let activeVideoIdx = null;
+    // Smooth absolute-geometry stage + lazy-mount YouTube player
+    let activeCardIdx = null;
+    let activeYtPlayer = null;
+    let mountTimer = null;
+    let revealTimer = null;
+    let pauseCollapseTimer = null;
     let ytApiLoaded = false;
+    let stageResizeObserver = null;
 
-    function flipVideoGrid(targetIdx) {
-      const cards = Array.from(document.querySelectorAll('.ld-video-card'));
-      const resetBtn = document.getElementById('ld-reset-btn');
-      if (!cards.length) return;
+    function layoutVideoStage(targetIdx, animate = true) {
+      const stage = document.getElementById('ld-stage');
+      if (!stage) return;
+      const cards = Array.from(stage.querySelectorAll('.ld-card'));
+      const W = stage.clientWidth;
+      if (!W || !cards.length) return;
 
-      const firstRects = cards.map(c => c.getBoundingClientRect());
+      const gap = 12;
+      const isNarrow = W < 480;
 
-      activeVideoIdx = targetIdx;
-      cards.forEach((card, i) => {
-        card.classList.remove('sm:col-span-2', 'sm:col-span-3', 'sm:col-span-6', 'order-first', 'z-10');
-        if (targetIdx === null) {
-          card.classList.add('sm:col-span-2');
-        } else if (i === targetIdx) {
-          card.classList.add('sm:col-span-6', 'order-first', 'z-10');
-        } else {
-          card.classList.add('sm:col-span-3');
-        }
-      });
-      if (resetBtn) resetBtn.classList.toggle('hidden', targetIdx === null);
+      cards.forEach(c => c.classList.toggle('no-anim', !animate));
 
-      cards.forEach((card, i) => {
-        const last = card.getBoundingClientRect();
-        const first = firstRects[i];
-        if (!first.width || !last.width) return;
-        const dx = first.left - last.left;
-        const dy = first.top - last.top;
-        const sx = first.width / last.width;
-        const sy = first.height / last.height;
-        card.style.transition = 'none';
-        card.style.transformOrigin = 'top left';
-        card.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
-      });
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          cards.forEach(card => {
-            card.style.transition = 'transform 380ms cubic-bezier(0.22, 1, 0.36, 1)';
-            card.style.transform = 'none';
+      if (targetIdx === null) {
+        if (isNarrow) {
+          const h = Math.round(W * 9 / 16);
+          cards.forEach((card, i) => {
+            card.style.left = '0px';
+            card.style.top = `${i * (h + gap)}px`;
+            card.style.width = `${W}px`;
+            card.style.height = `${h}px`;
+            card.style.zIndex = '1';
           });
+          stage.style.height = `${cards.length * h + (cards.length - 1) * gap}px`;
+        } else {
+          const w3 = (W - 2 * gap) / 3;
+          const h3 = Math.round(w3 * 9 / 16);
+          cards.forEach((card, i) => {
+            card.style.left = `${i * (w3 + gap)}px`;
+            card.style.top = '0px';
+            card.style.width = `${w3}px`;
+            card.style.height = `${h3}px`;
+            card.style.zIndex = '1';
+          });
+          stage.style.height = `${h3}px`;
+        }
+      } else {
+        const hBig = Math.round(W * 9 / 16);
+        const w2 = (W - gap) / 2;
+        const h2 = Math.round(w2 * 9 / 16);
+        let subSlot = 0;
+
+        cards.forEach((card, i) => {
+          if (i === targetIdx) {
+            card.style.left = '0px';
+            card.style.top = '0px';
+            card.style.width = `${W}px`;
+            card.style.height = `${hBig}px`;
+            card.style.zIndex = '10';
+          } else {
+            card.style.left = `${subSlot * (w2 + gap)}px`;
+            card.style.top = `${hBig + gap}px`;
+            card.style.width = `${w2}px`;
+            card.style.height = `${h2}px`;
+            card.style.zIndex = '2';
+            subSlot++;
+          }
         });
+        stage.style.height = `${hBig + gap + h2}px`;
+      }
+
+      if (!animate) {
+        stage.offsetHeight;
+        cards.forEach(c => c.classList.remove('no-anim'));
+      }
+    }
+
+    function setCardCoverState(card, state) {
+      const cover = card.querySelector('.ld-cover');
+      const icon = card.querySelector('.ld-icon');
+      const status = card.querySelector('.ld-status');
+      if (!cover) return;
+
+      if (state === 'loading') {
+        cover.classList.remove('opacity-0', 'pointer-events-none');
+        icon.innerHTML = '<span class="ld-spinner"></span>';
+        status.classList.remove('hidden');
+      } else if (state === 'playing') {
+        cover.classList.add('opacity-0', 'pointer-events-none');
+      } else {
+        cover.classList.remove('opacity-0', 'pointer-events-none');
+        icon.textContent = '▶';
+        status.classList.add('hidden');
+      }
+    }
+
+    function teardownActiveVideo() {
+      clearTimeout(mountTimer);
+      clearTimeout(revealTimer);
+      clearTimeout(pauseCollapseTimer);
+      if (activeYtPlayer) {
+        try { activeYtPlayer.destroy(); } catch (_) {}
+        activeYtPlayer = null;
+      }
+      document.querySelectorAll('.ld-card').forEach((card, idx) => {
+        const mountParent = card.querySelector('.ld-mount')?.parentElement;
+        const oldMount = card.querySelector('.ld-mount');
+        if (oldMount && mountParent) {
+          const fresh = document.createElement('div');
+          fresh.id = `ld-mount-${idx}`;
+          fresh.className = 'ld-mount absolute inset-0 w-full h-full';
+          oldMount.replaceWith(fresh);
+        }
+        setCardCoverState(card, 'ready');
       });
     }
 
-    function bindYtPlayers() {
-      if (!window.YT || !window.YT.Player) return;
-      ytPlayers = ldVideoIds.map((videoId, idx) => {
-        const el = document.getElementById(`ld-yt-${idx}`);
-        if (!el) return null;
-        return new YT.Player(el, {
-          width: '100%',
-          height: '100%',
-          videoId,
-          playerVars: {
-            rel: 0,
-            modestbranding: 1,
-            playsinline: 1,
-            origin: window.location.origin
+    function mountYoutubeOnCard(idx) {
+      const card = document.querySelector(`.ld-card[data-idx="${idx}"]`);
+      const mountEl = document.getElementById(`ld-mount-${idx}`);
+      if (!card || !mountEl || activeCardIdx !== idx) return;
+
+      const videoId = card.dataset.yt;
+      if (!window.YT || !window.YT.Player) {
+        // Fallback if YT API is still finishing script load
+        mountTimer = setTimeout(() => mountYoutubeOnCard(idx), 120);
+        return;
+      }
+
+      // Safety fallback in case browser blocks autoplay & needs manual tap inside iframe
+      revealTimer = setTimeout(() => {
+        if (activeCardIdx === idx) setCardCoverState(card, 'playing');
+      }, 1400);
+
+      activeYtPlayer = new YT.Player(mountEl, {
+        width: '100%',
+        height: '100%',
+        videoId,
+        playerVars: {
+          autoplay: 1,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: (e) => {
+            if (activeCardIdx === idx && typeof e.target.playVideo === 'function') {
+              e.target.playVideo();
+            }
           },
-          events: {
-            onStateChange: (e) => {
-              if (e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING) {
-                ytPlayers.forEach((p, pIdx) => {
-                  if (p && pIdx !== idx && typeof p.pauseVideo === 'function') p.pauseVideo();
-                });
-                pauseAllSpotify();
-                if (activeVideoIdx !== idx) flipVideoGrid(idx);
-              } else if ((e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) && activeVideoIdx === idx) {
-                setTimeout(() => {
-                  const p = ytPlayers[idx];
-                  if (p && typeof p.getPlayerState === 'function') {
-                    const st = p.getPlayerState();
-                    if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING && activeVideoIdx === idx) {
-                      flipVideoGrid(null);
-                    }
-                  }
-                }, 220);
-              }
+          onStateChange: (e) => {
+            if (activeCardIdx !== idx) return;
+            if (e.data === YT.PlayerState.PLAYING) {
+              clearTimeout(revealTimer);
+              clearTimeout(pauseCollapseTimer);
+              pauseAllSpotify();
+              setCardCoverState(card, 'playing');
+            } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+              clearTimeout(pauseCollapseTimer);
+              pauseCollapseTimer = setTimeout(() => {
+                if (activeCardIdx !== idx || !activeYtPlayer) return;
+                const st = typeof activeYtPlayer.getPlayerState === 'function' ? activeYtPlayer.getPlayerState() : -1;
+                if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
+                  selectVideoCard(null);
+                }
+              }, 260);
             }
           }
-        });
+        }
       });
+    }
+
+    function selectVideoCard(idx) {
+      const stage = document.getElementById('ld-stage');
+      const resetBtn = document.getElementById('ld-reset-btn');
+      if (!stage) return;
+
+      teardownActiveVideo();
+
+      if (idx === null || activeCardIdx === idx) {
+        activeCardIdx = null;
+        if (resetBtn) resetBtn.classList.add('hidden');
+        layoutVideoStage(null, true);
+        return;
+      }
+
+      pauseAllSpotify();
+      activeCardIdx = idx;
+      if (resetBtn) resetBtn.classList.remove('hidden');
+
+      const card = stage.querySelector(`.ld-card[data-idx="${idx}"]`);
+      if (card) setCardCoverState(card, 'loading');
+
+      // Slide cleanly to full width while the short thinker runs, then mount the player once settled
+      layoutVideoStage(idx, true);
+      mountTimer = setTimeout(() => mountYoutubeOnCard(idx), 440);
     }
 
     function initLowerDiamondPlayers() {
-      activeVideoIdx = null;
+      activeCardIdx = null;
+      teardownActiveVideo();
+      const stage = document.getElementById('ld-stage');
       const resetBtn = document.getElementById('ld-reset-btn');
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          ytPlayers.forEach(p => { if (p && typeof p.pauseVideo === 'function') p.pauseVideo(); });
-          flipVideoGrid(null);
+      if (!stage) return;
+
+      requestAnimationFrame(() => layoutVideoStage(null, false));
+
+      stage.querySelectorAll('.ld-cover').forEach(cover => {
+        cover.addEventListener('click', () => {
+          const card = cover.closest('.ld-card');
+          if (card) selectVideoCard(parseInt(card.dataset.idx, 10));
         });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => selectVideoCard(null));
       }
-      if (window.YT && window.YT.Player) {
-        bindYtPlayers();
-      } else if (!ytApiLoaded) {
+
+      if (stageResizeObserver) stageResizeObserver.disconnect();
+      let lastWidth = stage.clientWidth;
+      stageResizeObserver = new ResizeObserver(() => {
+        if (!stage.clientWidth || stage.clientWidth === lastWidth) return;
+        lastWidth = stage.clientWidth;
+        layoutVideoStage(activeCardIdx, false);
+      });
+      stageResizeObserver.observe(stage);
+
+      if (!ytApiLoaded && !(window.YT && window.YT.Player)) {
         ytApiLoaded = true;
-        window.onYouTubeIframeAPIReady = bindYtPlayers;
         const tag = document.createElement('script');
         tag.src = 'https://www.youtube.com/iframe_api';
         document.head.appendChild(tag);
@@ -662,9 +841,7 @@
             spIsPlaying[idx] = playing;
             if (playing && !wasPlaying) {
               pauseAllSpotify(idx);
-              ytPlayers.forEach(p => {
-                if (p && typeof p.pauseVideo === 'function') p.pauseVideo();
-              });
+              if (activeCardIdx !== null) selectVideoCard(null);
             }
           });
         });
