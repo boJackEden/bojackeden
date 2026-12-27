@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eden Mazzola — Senior Full-Stack &amp; Mobile Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --paper-card: #FFFFFF;
+      --pill-bg: #EFEAE1;
+      --ink: #1F1B18;
+      --ink-muted: #5C544E;
+      --ink-faint: #8C837B;
+      --terracotta: #AE472F;
+      --terracotta-soft: rgba(174, 71, 47, 0.10);
+      --border: rgba(31, 27, 24, 0.11);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-display {
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    }
+
+    .font-mono-clean {
+      font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Subtle twinkle star */
+    @keyframes gentleTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+      50% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+    }
+    .twinkle {
+      display: inline-block;
+      animation: gentleTwinkle 4s ease-in-out infinite;
+    }
+
+    /* Clean expandable details */
+    details summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron {
+      transform: rotate(90deg);
+    }
+    .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    /* Subtle lift on interactive cards */
+    .hover-lift {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-2px);
+      border-color: var(--terracotta);
+      box-shadow: 0 10px 24px -14px rgba(31, 27, 24, 0.18);
+    }
+
+    /* Highlighted interactive underline */
+    .story-trigger {
+      border-bottom: 1.5px dotted var(--terracotta);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+    .story-trigger:hover,
+    .story-trigger.active {
+      background-color: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    /* Smooth slide-open inline drawer */
+    .slide-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .slide-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .slide-drawer-inner {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#AE472F]/15">
+
+  <!-- Minimal Top Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: rgba(250, 247, 242, 0.88); border-color: var(--border);">
+    <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 font-serif-display text-lg font-semibold tracking-tight">
+        <span class="twinkle text-sm" style="color: var(--terracotta);">✦</span>
+        <span>Eden Mazzola</span>
+      </a>
+
+      <nav class="flex items-center gap-5 text-xs sm:text-sm" style="color: var(--ink-muted);">
+        <a href="#work" class="hover:text-[#AE472F] transition-colors">Work</a>
+        <a href="#how-i-work" class="hover:text-[#AE472F] transition-colors">How I Work</a>
+        <a href="#off-clock" class="hover:text-[#AE472F] transition-colors">Ask Me About</a>
+        <a href="mailto:mazzolaeden@gmail.com" class="px-3 py-1 rounded-md text-xs font-medium text-white transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
+          Email
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-3xl mx-auto px-6 py-14 sm:py-20 space-y-20">
+
+    <!-- HERO / INTRO -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
+        <span>Bay Area CA / New York NY</span>
+        <span>·</span>
+        <span>Working remotely from Rome for a company in NY</span>
+      </div>
+
+      <h1 class="font-serif-display text-4xl sm:text-5xl leading-[1.1] tracking-tight">
+        Senior Full-Stack &amp; Mobile Engineer.
+        <span class="italic" style="color: var(--terracotta);">AI-Native Builder.</span>
+      </h1>
+
+      <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-muted);">
+        I own product features end-to-end — from roadmapping and React Native mobile apps to backend APIs, Postgres, and React web consoles. Before software, I studied chemistry, tended bar, and
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="rockstar">took a shot at being a rockstar</button>.
+        Outside of work, I’ve restored a
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="cars">’65 Impala &amp; ’79 Fiat Spider</button>,
+        started
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="tattoos">home tattooing</button>
+        during the pandemic, taken up
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="flying">flying</button>,
+        and
+        <button type="button" class="story-trigger font-inherit text-left" data-drawer="italy">moved to Italy</button>
+        with my wife and cat.
+      </p>
+
+
+      <!-- Slide-Open Story Drawer -->
+      <div id="story-drawer" class="slide-drawer">
+        <div class="slide-drawer-inner">
+          <div class="rounded-xl border p-5 bg-white space-y-4" style="border-color: var(--border);">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div id="drawer-eyebrow" class="text-[11px] font-mono-clean uppercase tracking-wider" style="color: var(--terracotta);"></div>
+                <h3 id="drawer-title" class="font-serif-display text-xl font-semibold mt-0.5"></h3>
+              </div>
+              <button id="drawer-close" type="button" aria-label="Close drawer" class="px-2 py-0.5 rounded text-sm border cursor-pointer hover:border-[#AE472F]" style="border-color: var(--border); color: var(--ink-muted);">×</button>
+            </div>
+            <p id="drawer-copy" class="text-sm leading-relaxed" style="color: var(--ink-muted);"></p>
+            <div id="drawer-media"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stack & Tools (Matching the Resume Pills) -->
+      <div class="space-y-2.5 pt-2">
+        <div class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--terracotta);">Stack &amp; Tools</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">TypeScript</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">React</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">React Native</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">Expo / EAS</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">NestJS</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">Node.js</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">Postgres</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">Next.js</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">AWS</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">Vercel</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">Railway</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--pill-bg);">PostHog</span>
+          <span class="px-2.5 py-1 rounded text-xs font-medium" style="background-color: var(--terracotta-soft); color: var(--terracotta);">AI-Native Engineering (Claude, Cursor, Antigravity, OpenAI)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="work" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Experience</h2>
+        <span class="text-xs" style="color: var(--ink-faint);">Click any role to expand</span>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Somethings (Open by default) -->
+        <details open class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
+          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="font-semibold text-base">Lead Full-Stack Mobile Engineer</span>
+              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="font-medium" style="color: var(--terracotta);">Somethings</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
+              <span>2025 – Present</span>
+              <span class="chevron inline-block">›</span>
+            </div>
+          </summary>
+          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+            <p class="text-xs italic" style="color: var(--ink-faint);">Teen Mental Health &amp; Mentorship Platform</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Solo/lead mobile engineer owning the React Native / Expo app across iOS and Android, Expo SDK, and offline-first functionality for poor or no connection.</li>
+              <li>Built flagship features end-to-end across the entire stack (React Native app, backend APIs, Postgres DB, and React mentor web app): the <strong>Hub</strong> (offline exercises, mixtapes, solo &amp; joint activities), <strong>Teen Wall</strong>, and teen-mentor activities (Hot Takes, Deep Thoughts, Connect Cards) — driving first interactions and 7-day &amp; 90-day retention.</li>
+              <li>Collaborated continuously with Design and Product from concept to launch, while meeting weekly with Commercial and Operations to align with state launches.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Big Health -->
+        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
+          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="font-semibold text-base">Senior Full-Stack Mobile Engineer</span>
+              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="font-medium" style="color: var(--terracotta);">Big Health</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
+              <span>2022 – 2025</span>
+              <span class="chevron inline-block">›</span>
+            </div>
+          </summary>
+          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+            <p class="text-xs italic" style="color: var(--ink-faint);">Digital Therapeutics</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Built a greenfield, customer-facing React Native mobile app (0 → 1) for depression treatment on a lean team, owning core architecture and implementation.</li>
+              <li>Initiated and drove a ~9-month rebuild of the flagship React Native app for performance, maintainability, and long-term scalability.</li>
+              <li>Partnered daily with Product and Design to define scope, break down ambiguous work, and iterate from real usage.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Asana -->
+        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
+          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="font-semibold text-base">Senior Full-Stack Engineer</span>
+              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="font-medium" style="color: var(--terracotta);">Asana</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
+              <span>2020 – 2022</span>
+              <span class="chevron inline-block">›</span>
+            </div>
+          </summary>
+          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+            <p class="text-xs italic" style="color: var(--ink-faint);">Product Management SaaS</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Rebuilt/modernized major parts of <code>asana.com</code> from PHP to React, improving maintainability and shipping velocity.</li>
+              <li>Built Edit-on-Glass application supporting continuous integration and internationalization for global customers.</li>
+              <li>Owned large portions of the unauthenticated customer-facing site with React, TypeScript, Next.js, and Node.js (deployed on Vercel).</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Capital One -->
+        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
+          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="font-semibold text-base">Principal Engineer</span>
+              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="font-medium" style="color: var(--terracotta);">Capital One</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
+              <span>2016 – 2020</span>
+              <span class="chevron inline-block">›</span>
+            </div>
+          </summary>
+          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Created and led the Enterprise Tag Management team (4 engineers), owning a cross-functional platform and federated cross-LOB repo.</li>
+              <li>Spearheaded AB-Testing on the Homepage/Digital Experimentation team — rebuilt the contracted tool in-house (Angular/Node/MongoDB POC) and set company-wide standards.</li>
+              <li>Built customer-facing front-end apps and a real-time Node/Express/Socket.io dashboard consuming Kafka topics.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Qubit & Early -->
+        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
+          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <span class="font-semibold text-base">Front-End Engineer &amp; Contract</span>
+              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="font-medium" style="color: var(--terracotta);">Qubit / Self-Employed</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
+              <span>2013 – 2016</span>
+              <span class="chevron inline-block">›</span>
+            </div>
+          </summary>
+          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>First engineer in Qubit’s West Coast office; hired, led, and mentored engineers collaborating with London and New York teams.</li>
+              <li>Sonoma State University — B.S. in Chemistry, minors in Astronomy &amp; Sociology (2013). AWS Solutions Architect – Associate (2024).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- HOW I WORK (Short, Human, Zero Buzzwords) -->
+    <section id="how-i-work" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">How I Work</h2>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="rounded-xl border p-5 bg-white space-y-1.5" style="border-color: var(--border);">
+          <h3 class="font-serif-display text-lg font-semibold">Don’t have a work self and a real self.</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
+            Ask coworkers what they’d do if they won the lottery, if they have a tattoo, or how their heart is. We spend too much of our lives at work to show up as half a person.
+          </p>
+        </div>
+
+        <div class="rounded-xl border p-5 bg-white space-y-1.5" style="border-color: var(--border);">
+          <h3 class="font-serif-display text-lg font-semibold">If there are dishes in the sink, do them.</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
+            Care about your coworkers, your projects, and the integrity of your code. Race to take responsibility when things go wrong.
+          </p>
+        </div>
+
+        <div class="rounded-xl border p-5 bg-white space-y-1.5" style="border-color: var(--border);">
+          <h3 class="font-serif-display text-lg font-semibold">Conflict breeds intimacy.</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
+            Some of my closest friends are people I’ve argued passionately with at work. Speak your mind — and be equally fearless about apologizing and hugging it out.
+          </p>
+        </div>
+
+        <div class="rounded-xl border p-5 bg-white space-y-1.5" style="border-color: var(--border);">
+          <h3 class="font-serif-display text-lg font-semibold">Let imperfect work be witnessed.</h3>
+          <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
+            Perfectionism kept my old music stuck on a hard drive. Ship the thing, learn from real usage, and make room for the next idea.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASK ME ABOUT (The Fun & Twinkle) -->
+    <section id="off-clock" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
+      <div class="flex items-baseline justify-between">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Ask Me About</h2>
+        <span class="text-xs" style="color: var(--ink-faint);">Good interview icebreakers</span>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <a href="https://bojackeden.com/posts/" target="_blank" class="rounded-xl border p-5 bg-white hover-lift block space-y-2" style="border-color: var(--border);">
+          <div class="text-xl">🥁</div>
+          <div class="font-semibold text-sm">DIY Music Videos</div>
+          <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">Took a shot at being a rockstar. I still have the records and music videos to prove it.</p>
+        </a>
+
+        <a href="https://venividieden.com/" target="_blank" class="rounded-xl border p-5 bg-white hover-lift block space-y-2" style="border-color: var(--border);">
+          <div class="text-xl">🇮🇹</div>
+          <div class="font-semibold text-sm">Veni Vidi Eden</div>
+          <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">My sparse, unfiltered journal of moving to Rome and learning Italian.</p>
+        </a>
+
+        <div class="rounded-xl border p-5 bg-white hover-lift space-y-2" style="border-color: var(--border);">
+          <div class="text-xl">✈️</div>
+          <div class="font-semibold text-sm">Flying &amp; Old Cars</div>
+          <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">Restored a ’65 Impala &amp; ’79 Fiat Spider, and took up flying to conquer my fear of it.</p>
+        </div>
+      </div>
+
+      <!-- Tiny Icebreaker Roller -->
+      <div class="rounded-xl border p-4 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-color: var(--border);">
+        <p id="prompt-text" class="text-xs sm:text-sm italic" style="color: var(--ink-muted);">
+          “Ask me about conquering my fear of flying — or how restoring a ’79 Fiat compares to debugging React Native.”
+        </p>
+        <button id="roll-btn" type="button" class="shrink-0 px-3 py-1.5 rounded-md text-xs font-medium border cursor-pointer transition-colors hover:border-[#AE472F]" style="background-color: var(--paper); border-color: var(--border); color: var(--terracotta);">
+          ✦ Another prompt
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-8 border-t flex flex-wrap items-center justify-between gap-4 text-xs" style="border-color: var(--border); color: var(--ink-faint);">
+      <div>Eden Mazzola · <a href="mailto:mazzolaeden@gmail.com" class="underline underline-offset-4 hover:text-[#AE472F]">mazzolaeden@gmail.com</a></div>
+      <div class="flex items-center gap-4">
+        <a href="https://venividieden.com/" target="_blank" class="hover:text-[#AE472F]">Veni Vidi Eden</a>
+        <a href="https://instagram.com/edenmazzola/" target="_blank" class="hover:text-[#AE472F]">Instagram</a>
+        <a href="https://bojackeden.com/posts/" target="_blank" class="hover:text-[#AE472F]">Archive</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Slide-open inline story drawers
+    const drawerData = {
+      rockstar: {
+        eyebrow: 'A Pack of Wolves · Girls in Suede · Lower Diamond',
+        title: 'Before engineering, I took a shot at being a rockstar.',
+        copy: 'I play the drums very well and the guitar pretty well. Here are two albums I recorded (A Pack of Wolves, Girls in Suede) and three DIY music videos I shot, directed, and edited for my band Lower Diamond.',
+        media: `
+          <div class="space-y-4">
+            <!-- Spotify Albums -->
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div class="rounded-lg border overflow-hidden bg-[#FAF7F2]" style="border-color: var(--border);">
+                <div class="px-3 py-2 border-b flex items-center justify-between text-xs" style="border-color: var(--border);">
+                  <span class="font-semibold">A Pack of Wolves</span>
+                  <a href="https://open.spotify.com/album/1mdXpkou4Uzh1aEKdMvJQX" target="_blank" class="underline underline-offset-2" style="color: var(--terracotta);">Spotify ↗</a>
+                </div>
+                <iframe style="border-radius:0" src="https://open.spotify.com/embed/album/1mdXpkou4Uzh1aEKdMvJQX?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              </div>
+
+              <div class="rounded-lg border overflow-hidden bg-[#FAF7F2]" style="border-color: var(--border);">
+                <div class="px-3 py-2 border-b flex items-center justify-between text-xs" style="border-color: var(--border);">
+                  <span class="font-semibold">Girls in Suede</span>
+                  <a href="https://open.spotify.com/album/43FDdM46toYud7lTuX0Nq2" target="_blank" class="underline underline-offset-2" style="color: var(--terracotta);">Spotify ↗</a>
+                </div>
+                <iframe style="border-radius:0" src="https://open.spotify.com/embed/album/43FDdM46toYud7lTuX0Nq2?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+              </div>
+            </div>
+
+            <!-- Lower Diamond Music Videos -->
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono-clean uppercase tracking-wider" style="color: var(--ink-faint);">
+                Lower Diamond — Music Videos I Shot, Directed &amp; Edited
+              </div>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/DHngtxzAmDg" title="Lower Diamond Video I" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/Xtaj05uQCrs" title="Lower Diamond Video II" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="aspect-video rounded-lg overflow-hidden border bg-black" style="border-color: var(--border);">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/k586NkYsJxk" title="Lower Diamond Video III" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+              </div>
+            </div>
+          </div>`
+      },
+      cars: {
+        eyebrow: 'Engine to Headliner',
+        title: '’65 Chevy Impala & ’79 Fiat Spider',
+        copy: 'I taught myself to work on cars and spent two years restoring both from engine to headliner. Turns out troubleshooting a carburetor and debugging stale React state use the exact same brain.',
+        media: `
+          <div class="grid grid-cols-2 gap-3 text-xs font-mono-clean" style="color: var(--ink-faint);">
+            <div class="aspect-[4/3] rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">
+              Photo slot: ’65 Chevy Impala
+            </div>
+            <div class="aspect-[4/3] rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">
+              Photo slot: ’79 Fiat Spider
+            </div>
+          </div>`
+      },
+      tattoos: {
+        eyebrow: 'Pandemic Craft',
+        title: 'Home tattooing',
+        copy: 'Picked up tattooing at home during the pandemic — turns out steady hands, clean linework, and patience carry over nicely.',
+        media: `
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-mono-clean" style="color: var(--ink-faint);">
+            <div class="aspect-square rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">Tattoo photo 1</div>
+            <div class="aspect-square rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">Tattoo photo 2</div>
+            <div class="aspect-square rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">Tattoo photo 3</div>
+          </div>`
+      },
+      flying: {
+        eyebrow: 'Conquering Fear',
+        title: 'Taking up flying',
+        copy: 'I started learning to fly partly to conquer my fear of it. Pre-flight checklists, weather judgment, and staying calm when things get noisy translate surprisingly well to shipping software.',
+        media: ''
+      },
+      italy: {
+        eyebrow: 'Veni Vidi Eden',
+        title: 'Moving to Rome with Nikki & Walter',
+        copy: 'In 2025 my wife Nikki and I sold our house in California, packed up our cat Walter, and moved to Rome. I’ve been immersing myself in Italian and writing a sparse, unfiltered journal about it.',
+        media: `
+          <a href="https://venividieden.com/" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-white" style="background-color: var(--terracotta);">
+            Read Veni Vidi Eden ↗
+          </a>`
+      }
+    };
+
+    const drawer = document.getElementById('story-drawer');
+    const drawerEyebrow = document.getElementById('drawer-eyebrow');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerCopy = document.getElementById('drawer-copy');
+    const drawerMedia = document.getElementById('drawer-media');
+    const triggers = document.querySelectorAll('.story-trigger');
+    let activeKey = null;
+
+    function closeDrawer() {
+      activeKey = null;
+      drawer.classList.remove('open');
+      triggers.forEach(t => t.classList.remove('active'));
+      setTimeout(() => { if (!activeKey) drawerMedia.innerHTML = ''; }, 320);
+    }
+
+    triggers.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.drawer;
+        if (activeKey === key) {
+          closeDrawer();
+          return;
+        }
+        activeKey = key;
+        const item = drawerData[key];
+        drawerEyebrow.textContent = item.eyebrow;
+        drawerTitle.textContent = item.title;
+        drawerCopy.textContent = item.copy;
+        drawerMedia.innerHTML = item.media;
+        triggers.forEach(t => t.classList.toggle('active', t.dataset.drawer === key));
+        drawer.classList.add('open');
+      });
+    });
+
+    document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+
+    // Icebreaker prompt roller
+    const prompts = [
+      '“Ask me about conquering my fear of flying — or how restoring a ’79 Fiat compares to debugging React Native.”',
+      '“Ask me what I’d do if I won the lottery tomorrow.”',
+      '“Ask me about shipping offline-first React Native features end-to-end with AI.”',
+      '“Ask me about shooting, directing, and editing DIY music videos for my band.”',
+      '“Ask me about living in Rome and learning Italian at 38.”'
+    ];
+    let pIdx = 0;
+    document.getElementById('roll-btn').addEventListener('click', () => {
+      pIdx = (pIdx + 1) % prompts.length;
+      document.getElementById('prompt-text').textContent = prompts[pIdx];
+    });
+  </script>
+</body>
+</html>
