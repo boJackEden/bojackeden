@@ -21,6 +21,7 @@
     }
 
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 3.5rem; }
     body {
       margin: 0;
       background-color: var(--paper);
@@ -198,18 +199,27 @@
   <!-- Minimal Top Bar -->
   <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: rgba(250, 247, 242, 0.88); border-color: var(--border);">
     <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2 font-serif-display text-lg font-semibold tracking-tight">
+      <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="flex items-center gap-2 font-serif-display text-lg font-semibold tracking-tight">
         <span class="twinkle text-sm" style="color: var(--terracotta);">✦</span>
         <span>Eden Mazzola</span>
       </a>
 
-      <nav class="flex items-center gap-5 text-xs sm:text-sm" style="color: var(--ink-muted);">
+      <nav class="flex items-center gap-3.5 sm:gap-5 text-xs sm:text-sm" style="color: var(--ink-muted);">
         <a href="#work" class="hover:text-[#AE472F] transition-colors">Work</a>
         <a href="#how-i-work" class="hover:text-[#AE472F] transition-colors">How I Work</a>
         <a href="#interview-questions" class="hover:text-[#AE472F] transition-colors">FAQ</a>
-        <a href="mailto:mazzolaeden@gmail.com" class="px-3 py-1 rounded-md text-xs font-medium text-white transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
-          Email
-        </a>
+        <div id="email-morph" class="inline-flex items-center rounded-md text-xs font-medium text-white overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" style="background-color: var(--terracotta);">
+          <button id="email-btn" type="button" aria-expanded="false" class="px-3 py-1 cursor-pointer focus:outline-none whitespace-nowrap">
+            Email
+          </button>
+          <div id="email-expanded" class="hidden items-center gap-2 px-3 py-1 whitespace-nowrap">
+            <a href="mailto:mazzolaeden@gmail.com" class="font-mono-clean text-[11px] sm:text-xs hover:underline underline-offset-2 text-white">mazzolaeden@gmail.com</a>
+            <button id="email-copy-btn" type="button" aria-label="Copy email address" title="Copy email" class="p-0.5 rounded hover:bg-white/20 cursor-pointer focus:outline-none transition-colors flex items-center justify-center">
+              <svg id="email-copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <svg id="email-check-icon" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -291,7 +301,19 @@
 
     <!-- EXPERIENCE -->
     <section id="work" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
-      <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Experience</h2>
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Experience</h2>
+        <a id="resume-dl-btn" href="Eden-Mazzola-Resume.pdf" download="Eden-Mazzola-Resume.pdf" class="inline-flex items-center justify-center rounded-md text-xs font-medium text-white overflow-hidden transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
+          <span id="resume-dl-default" class="inline-flex items-center gap-1.5 px-3 py-1 whitespace-nowrap">
+            Resume
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </span>
+          <span id="resume-dl-done" class="hidden items-center gap-1.5 px-3 py-1 whitespace-nowrap">
+            Downloaded
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+        </a>
+      </div>
 
       <div class="space-y-3">
         <!-- Somethings (Open by default) -->
@@ -641,6 +663,7 @@
     <footer class="pt-8 border-t flex flex-wrap items-center justify-between gap-4 text-xs" style="border-color: var(--border); color: var(--ink-faint);">
       <div>Eden Mazzola · <a href="mailto:mazzolaeden@gmail.com" class="underline underline-offset-4 hover:text-[#AE472F]">mazzolaeden@gmail.com</a></div>
       <div class="flex items-center gap-4">
+        <a href="Eden-Mazzola-Resume.pdf" download="Eden-Mazzola-Resume.pdf" class="hover:text-[#AE472F]">Resume</a>
         <a href="https://venividieden.com/" target="_blank" class="hover:text-[#AE472F]">Veni Vidi Eden</a>
         <a href="https://instagram.com/edenmazzola/" target="_blank" class="hover:text-[#AE472F]">Instagram</a>
         <a href="https://bojackeden.com/posts/" target="_blank" class="hover:text-[#AE472F]">Archive</a>
@@ -1374,6 +1397,97 @@
     }
 
     document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+
+    // Morphing Email button -> email address + copy icon
+    (function initEmailMorph() {
+      const wrap = document.getElementById('email-morph');
+      const btn = document.getElementById('email-btn');
+      const expanded = document.getElementById('email-expanded');
+      const copyBtn = document.getElementById('email-copy-btn');
+      const copyIcon = document.getElementById('email-copy-icon');
+      const checkIcon = document.getElementById('email-check-icon');
+      if (!wrap || !btn || !expanded || !copyBtn) return;
+      let isOpen = false;
+      let copyTimer = null;
+
+      function setMorph(open) {
+        if (isOpen === open) return;
+        const startW = wrap.getBoundingClientRect().width;
+        isOpen = open;
+        btn.classList.toggle('hidden', open);
+        expanded.classList.toggle('hidden', !open);
+        expanded.classList.toggle('flex', open);
+        btn.setAttribute('aria-expanded', String(open));
+
+        wrap.style.transition = 'none';
+        wrap.style.width = 'auto';
+        const endW = wrap.getBoundingClientRect().width;
+        wrap.style.width = `${startW}px`;
+        wrap.offsetHeight;
+        wrap.style.transition = 'width 280ms cubic-bezier(0.22, 1, 0.36, 1)';
+        wrap.style.width = `${endW}px`;
+        setTimeout(() => {
+          wrap.style.width = 'auto';
+        }, 290);
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMorph(true);
+      });
+
+      copyBtn.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        try {
+          await navigator.clipboard.writeText('mazzolaeden@gmail.com');
+        } catch (_) {}
+        clearTimeout(copyTimer);
+        copyIcon?.classList.add('hidden');
+        checkIcon?.classList.remove('hidden');
+        copyTimer = setTimeout(() => {
+          copyIcon?.classList.remove('hidden');
+          checkIcon?.classList.add('hidden');
+        }, 1600);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (isOpen && !wrap.contains(e.target)) setMorph(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (isOpen && e.key === 'Escape') setMorph(false);
+      });
+    })();
+
+    // Morphing Resume download button -> Downloaded ✓
+    (function initResumeMorph() {
+      const btn = document.getElementById('resume-dl-btn');
+      const defEl = document.getElementById('resume-dl-default');
+      const doneEl = document.getElementById('resume-dl-done');
+      if (!btn || !defEl || !doneEl) return;
+      let downloaded = false;
+
+      function morphTo(isDone) {
+        const startW = btn.getBoundingClientRect().width;
+        defEl.classList.toggle('hidden', isDone);
+        doneEl.classList.toggle('hidden', !isDone);
+        doneEl.classList.toggle('inline-flex', isDone);
+
+        btn.style.transition = 'none';
+        btn.style.width = 'auto';
+        const endW = btn.getBoundingClientRect().width;
+        btn.style.width = `${startW}px`;
+        btn.offsetHeight;
+        btn.style.transition = 'width 280ms cubic-bezier(0.22, 1, 0.36, 1)';
+        btn.style.width = `${endW}px`;
+        setTimeout(() => { btn.style.width = 'auto'; }, 290);
+      }
+
+      btn.addEventListener('click', () => {
+        if (downloaded) return;
+        downloaded = true;
+        morphTo(true);
+      });
+    })();
 
     // Smooth accordion toggle for Experience roles
     document.querySelectorAll('.acc-trigger').forEach(btn => {
