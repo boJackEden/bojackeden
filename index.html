@@ -10,10 +10,20 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script defer src="images/blur-map.js"></script>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <style>
     :root {
       --paper: #FAF7F2;
       --paper-card: #FFFFFF;
+      --header-bg: rgba(250, 247, 242, 0.88);
       --pill-bg: #EFEAE1;
       --ink: #1F1B18;
       --ink-muted: #5C544E;
@@ -21,6 +31,78 @@
       --terracotta: #AE472F;
       --terracotta-soft: rgba(174, 71, 47, 0.10);
       --border: rgba(31, 27, 24, 0.11);
+      --shadow: rgba(31, 27, 24, 0.18);
+      --shimmer-a: #EFEAE1;
+      --shimmer-b: #E5DED3;
+    }
+
+    [data-theme="dark"] {
+      --paper: #161311;
+      --paper-card: #1F1B18;
+      --header-bg: rgba(22, 19, 17, 0.86);
+      --pill-bg: #2A2521;
+      --ink: #F2EDE6;
+      --ink-muted: #B8AFA6;
+      --ink-faint: #847B73;
+      --terracotta: #D96B52;
+      --terracotta-soft: rgba(217, 107, 82, 0.16);
+      --border: rgba(242, 237, 230, 0.12);
+      --shadow: rgba(0, 0, 0, 0.45);
+      --shimmer-a: #2A2521;
+      --shimmer-b: #342E29;
+    }
+
+    .theme-card {
+      background-color: var(--paper-card);
+    }
+
+    body, header, .theme-card {
+      transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+    }
+
+    /* Animated sun / moon theme toggle */
+    #theme-toggle {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background-color: var(--paper-card);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 200ms ease;
+    }
+    #theme-toggle:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+      transform: scale(1.06);
+    }
+    #theme-toggle:active {
+      transform: scale(0.94);
+    }
+    #theme-toggle .icon-sun,
+    #theme-toggle .icon-moon {
+      position: absolute;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    }
+    #theme-toggle .icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+    #theme-toggle .icon-moon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+    [data-theme="dark"] #theme-toggle .icon-sun {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.5);
+    }
+    [data-theme="dark"] #theme-toggle .icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
     }
 
     html { scroll-behavior: smooth; }
@@ -92,7 +174,7 @@
     .hover-lift:hover {
       transform: translateY(-2px);
       border-color: var(--terracotta);
-      box-shadow: 0 10px 24px -14px rgba(31, 27, 24, 0.18);
+      box-shadow: 0 10px 24px -14px var(--shadow);
     }
 
     /* Highlighted interactive underline */
@@ -167,7 +249,7 @@
       100% { background-position: 200% 0; }
     }
     .sp-shimmer {
-      background: linear-gradient(90deg, #EFEAE1 25%, #E5DED3 50%, #EFEAE1 75%);
+      background: linear-gradient(90deg, var(--shimmer-a) 25%, var(--shimmer-b) 50%, var(--shimmer-a) 75%);
       background-size: 200% 100%;
       animation: shimmerSweep 1.5s ease-in-out infinite;
     }
@@ -196,14 +278,14 @@
     .hiw-card:hover {
       transform: translateY(-2px);
       border-color: var(--terracotta);
-      box-shadow: 0 10px 24px -14px rgba(31, 27, 24, 0.18);
+      box-shadow: 0 10px 24px -14px var(--shadow);
     }
   </style>
 </head>
 <body class="selection:bg-[#AE472F]/15">
 
   <!-- Minimal Top Bar -->
-  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: rgba(250, 247, 242, 0.88); border-color: var(--border);">
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: var(--header-bg); border-color: var(--border);">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
       <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="flex items-center gap-2 font-serif-display text-base sm:text-lg font-semibold tracking-tight whitespace-nowrap shrink-0">
         <span class="twinkle text-sm" style="color: var(--terracotta);">✦</span>
@@ -224,6 +306,15 @@
             <svg id="email-check-icon" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </button>
         </div>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode" class="focus:outline-none shrink-0">
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -265,7 +356,7 @@
           I find deep fulfillment in dismantling the boundaries between things I consume and things I can create, maintain, or do myself.
         </p>
 
-        <div id="intro-fade" class="sm:hidden absolute inset-x-0 bottom-0 h-16 flex items-end justify-center pb-0.5 transition-all duration-300" style="background: linear-gradient(to top, var(--paper) 42%, rgba(250, 247, 242, 0));">
+        <div id="intro-fade" class="sm:hidden absolute inset-x-0 bottom-0 h-16 flex items-end justify-center pb-0.5 transition-all duration-300" style="background: linear-gradient(to top, var(--paper) 42%, transparent);">
           <button id="intro-toggle" type="button" class="px-3.5 py-1 rounded-full text-xs font-mono-clean border shadow-sm cursor-pointer focus:outline-none" style="background-color: var(--paper); border-color: var(--border); color: var(--terracotta);">
             Read more ›
           </button>
@@ -276,7 +367,7 @@
       <!-- Slide-Open Story Drawer -->
       <div id="story-drawer" class="slide-drawer">
         <div class="slide-drawer-inner">
-          <div class="rounded-xl border p-5 bg-white space-y-4" style="border-color: var(--border);">
+          <div class="rounded-xl border p-5 theme-card space-y-4" style="border-color: var(--border);">
             <div class="flex items-start justify-between gap-4">
               <div>
                 <div id="drawer-eyebrow" class="text-[11px] font-mono-clean uppercase tracking-wider" style="color: var(--terracotta);"></div>
@@ -329,7 +420,7 @@
 
       <div class="space-y-3">
         <!-- Somethings (Open by default) -->
-        <div class="acc-item open rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+        <div class="acc-item open rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Lead Full-Stack Mobile Engineer</span>
@@ -358,7 +449,7 @@
         </div>
 
         <!-- Big Health -->
-        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Senior Full-Stack Mobile Engineer</span>
@@ -387,7 +478,7 @@
         </div>
 
         <!-- Asana -->
-        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Senior Full-Stack Engineer</span>
@@ -416,7 +507,7 @@
         </div>
 
         <!-- Capital One -->
-        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Principal Engineer</span>
@@ -444,7 +535,7 @@
         </div>
 
         <!-- Qubit & Early -->
-        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Front-End Engineer &amp; Contract</span>
@@ -477,7 +568,7 @@
       <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">How I Work</h2>
 
       <div id="hiw-stage">
-        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="0">
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 theme-card text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="0">
           <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
             <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Don't have a work self and a real self.</h3>
             <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
@@ -488,7 +579,7 @@
           <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
         </button>
 
-        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="1">
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 theme-card text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="1">
           <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
             <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Conflict breeds intimacy</h3>
             <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
@@ -499,7 +590,7 @@
           <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
         </button>
 
-        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="2">
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 theme-card text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="2">
           <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
             <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Take 100% responsibility</h3>
             <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
@@ -510,7 +601,7 @@
           <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
         </button>
 
-        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="3">
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 theme-card text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="3">
           <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
             <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Struggle</h3>
             <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
@@ -521,7 +612,7 @@
           <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
         </button>
 
-        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="4">
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 theme-card text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="4">
           <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
             <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Care about your work</h3>
             <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
@@ -532,7 +623,7 @@
           <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
         </button>
 
-        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="5">
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 theme-card text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="5">
           <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
             <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Don't worry about promotions</h3>
             <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
@@ -554,7 +645,7 @@
         <div class="acc-panel">
           <div class="acc-panel-inner">
             <div class="pt-4">
-              <div class="rounded-xl border p-5 sm:p-6 bg-white space-y-5" style="border-color: var(--border);">
+              <div class="rounded-xl border p-5 sm:p-6 theme-card space-y-5" style="border-color: var(--border);">
                 <p class="text-sm font-medium" style="color: var(--ink);">I wrote this ethos while learning to code seriously in 2014 and I like to come back to it now and then.</p>
 
                 <div class="space-y-4 text-sm leading-relaxed" style="color: var(--ink-muted);">
@@ -605,7 +696,7 @@
       <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Common Interview Questions</h2>
 
       <div class="space-y-3">
-        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
             <span class="font-semibold text-sm sm:text-base">What have you been working on lately?</span>
             <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
@@ -621,7 +712,7 @@
           </div>
         </div>
 
-        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
             <span class="font-semibold text-sm sm:text-base">What are you looking for in your next role?</span>
             <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
@@ -637,7 +728,7 @@
           </div>
         </div>
 
-        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
             <span class="font-semibold text-sm sm:text-base">Would you be willing to relocate or work in-office?</span>
             <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
@@ -653,7 +744,7 @@
           </div>
         </div>
 
-        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
             <span class="font-semibold text-sm sm:text-base">What is your compensation range?</span>
             <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
@@ -1538,10 +1629,38 @@
           wrap.style.maxHeight = wrap.scrollHeight + 'px';
           wrap.offsetHeight;
           wrap.style.maxHeight = '';
-          fade.style.background = 'linear-gradient(to top, var(--paper) 42%, rgba(250, 247, 242, 0))';
+          fade.style.background = 'linear-gradient(to top, var(--paper) 42%, transparent)';
           btn.textContent = 'Read more ›';
         }
       });
+    })();
+
+    // Animated Dark Mode Toggle
+    (function initThemeToggle() {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const next = isDark ? 'light' : 'dark';
+        if (next === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        localStorage.setItem('theme', next);
+      });
+
+      const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', (e) => {
+          if (localStorage.getItem('theme')) return;
+          if (e.matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+        });
+      }
     })();
 
     // Smooth absolute-geometry stage for How I Work cards
