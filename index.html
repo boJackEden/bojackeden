@@ -59,7 +59,26 @@
       transform: rotate(90deg);
     }
     .chevron {
-      transition: transform 0.2s ease;
+      transition: transform 0.25s ease;
+    }
+
+    /* Smooth accordion animation */
+    .acc-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .acc-item.open .acc-panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .acc-item.open .chevron {
+      transform: rotate(90deg);
+    }
+    .acc-panel-inner {
+      min-height: 0;
+      overflow: hidden;
     }
 
     /* Subtle lift on interactive cards */
@@ -135,6 +154,43 @@
       border-radius: 9999px;
       animation: spinThinker 0.65s linear infinite;
     }
+
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .sp-shimmer {
+      background: linear-gradient(90deg, #EFEAE1 25%, #E5DED3 50%, #EFEAE1 75%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 1.5s ease-in-out infinite;
+    }
+
+    /* Smooth absolute stage for How I Work cards */
+    #hiw-stage {
+      position: relative;
+      width: 100%;
+      transition: height 440ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hiw-card {
+      position: absolute;
+      transition:
+        left 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        top 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        width 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 440ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+      will-change: left, top, width, height;
+    }
+    .hiw-card.no-anim {
+      transition: none !important;
+    }
+    .hiw-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--terracotta);
+      box-shadow: 0 10px 24px -14px rgba(31, 27, 24, 0.18);
+    }
   </style>
 </head>
 <body class="selection:bg-[#AE472F]/15">
@@ -158,14 +214,12 @@
     </div>
   </header>
 
-  <main id="top" class="max-w-3xl mx-auto px-6 py-14 sm:py-20 space-y-20">
+  <main id="top" class="max-w-3xl mx-auto px-6 py-14 sm:py-16 space-y-12">
 
     <!-- HERO / INTRO -->
     <section class="space-y-6">
       <div class="flex flex-wrap items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
         <span>Bay Area CA / New York NY</span>
-        <span>·</span>
-        <span>Working remotely from Rome for a company in NY</span>
       </div>
 
       <h1 class="font-serif-display text-4xl sm:text-5xl leading-[1.1] tracking-tight">
@@ -174,7 +228,7 @@
       </h1>
 
       <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-muted);">
-        I own product features end-to-end — from roadmapping and React Native mobile apps to backend APIs, Postgres, and React web consoles. Before software, I studied chemistry, tended bar, and
+        I’m a product engineer by inclination: I like building things and seeing them through from idea to execution. That means everything from roadmapping and mobile apps to backend APIs, databases, and web applications. Before software, I studied chemistry, tended bar, and
         <button type="button" class="story-trigger font-inherit text-left" data-drawer="rockstar">took a shot at being a rockstar</button>.
       </p>
 
@@ -187,9 +241,7 @@
         <button type="button" class="story-trigger font-inherit text-left" data-drawer="construction">construction projects on my house or friends’ homes</button>.
         I have restored a few cars, the current project being a
         <button type="button" class="story-trigger font-inherit text-left" data-drawer="cars">’79 Fiat Spider</button>.
-        I
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="flying">learned to fly</button>
-        to overcome my lifelong fear of flying and to make the most of our time in
+        I learned to fly to overcome my lifelong fear of flying and to make the most of our time in
         <button type="button" class="story-trigger font-inherit text-left" data-drawer="italy">Italy</button>
         with my wife and cat.
       </p>
@@ -239,208 +291,349 @@
 
     <!-- EXPERIENCE -->
     <section id="work" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
-      <div class="flex items-baseline justify-between">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Experience</h2>
-        <span class="text-xs" style="color: var(--ink-faint);">Click any role to expand</span>
-      </div>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Experience</h2>
 
       <div class="space-y-3">
         <!-- Somethings (Open by default) -->
-        <details open class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
-          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="acc-item open rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Lead Full-Stack Mobile Engineer</span>
               <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
               <span class="font-medium" style="color: var(--terracotta);">Somethings</span>
             </div>
-            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
-              <span>2025 – Present</span>
+            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="w-28 text-right">2025 – Present</span>
               <span class="chevron inline-block">›</span>
             </div>
-          </summary>
-          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-            <p class="text-xs italic" style="color: var(--ink-faint);">Teen Mental Health &amp; Mentorship Platform</p>
-            <ul class="list-disc pl-5 space-y-1.5">
-              <li>Solo/lead mobile engineer owning the React Native / Expo app across iOS and Android, Expo SDK, and offline-first functionality for poor or no connection.</li>
-              <li>Built flagship features end-to-end across the entire stack (React Native app, backend APIs, Postgres DB, and React mentor web app): the <strong>Hub</strong> (offline exercises, mixtapes, solo &amp; joint activities), <strong>Teen Wall</strong>, and teen-mentor activities (Hot Takes, Deep Thoughts, Connect Cards) — driving first interactions and 7-day &amp; 90-day retention.</li>
-              <li>Collaborated continuously with Design and Product from concept to launch, while meeting weekly with Commercial and Operations to align with state launches.</li>
-            </ul>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5">
+                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+                  <p class="text-xs italic" style="color: var(--ink-faint);">Teen Mental Health &amp; Mentorship Platform</p>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li>Solo/lead mobile engineer owning the React Native / Expo app across iOS and Android, Expo SDK, and offline-first functionality for poor or no connection.</li>
+                    <li>Built flagship features end-to-end across the entire stack (React Native app, backend APIs, Postgres DB, and React mentor web app): the Hub (offline exercises, mixtapes, solo &amp; joint activities), Instagram-style Stories, Teen Wall, and teen-mentor activities (Hot Takes, Deep Thoughts, Connect Cards), driving first interactions and 7-day &amp; 90-day retention.</li>
+                    <li>Collaborated continuously with Design and Product from concept to launch, while meeting weekly with Commercial and Operations to align with state launches.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-        </details>
+        </div>
 
         <!-- Big Health -->
-        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
-          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Senior Full-Stack Mobile Engineer</span>
               <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
               <span class="font-medium" style="color: var(--terracotta);">Big Health</span>
             </div>
-            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
-              <span>2022 – 2025</span>
+            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="w-28 text-right">2022 – 2025</span>
               <span class="chevron inline-block">›</span>
             </div>
-          </summary>
-          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-            <p class="text-xs italic" style="color: var(--ink-faint);">Digital Therapeutics</p>
-            <ul class="list-disc pl-5 space-y-1.5">
-              <li>Built a greenfield, customer-facing React Native mobile app (0 → 1) for depression treatment on a lean team, owning core architecture and implementation.</li>
-              <li>Initiated and drove a ~9-month rebuild of the flagship React Native app for performance, maintainability, and long-term scalability.</li>
-              <li>Partnered daily with Product and Design to define scope, break down ambiguous work, and iterate from real usage.</li>
-            </ul>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5">
+                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+                  <p class="text-xs italic" style="color: var(--ink-faint);">Digital Therapeutics</p>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li>Built a greenfield, customer-facing React Native mobile app (0 → 1) for depression treatment on a lean team, owning core architecture and implementation.</li>
+                    <li>Initiated and drove a ~9-month rebuild of the flagship React Native app for performance, maintainability, and long-term scalability.</li>
+                    <li>Partnered daily with Product and Design to define scope, break down ambiguous work, and iterate from real usage.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-        </details>
+        </div>
 
         <!-- Asana -->
-        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
-          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Senior Full-Stack Engineer</span>
               <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
               <span class="font-medium" style="color: var(--terracotta);">Asana</span>
             </div>
-            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
-              <span>2020 – 2022</span>
+            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="w-28 text-right">2020 – 2022</span>
               <span class="chevron inline-block">›</span>
             </div>
-          </summary>
-          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-            <p class="text-xs italic" style="color: var(--ink-faint);">Product Management SaaS</p>
-            <ul class="list-disc pl-5 space-y-1.5">
-              <li>Rebuilt/modernized major parts of <code>asana.com</code> from PHP to React, improving maintainability and shipping velocity.</li>
-              <li>Built Edit-on-Glass application supporting continuous integration and internationalization for global customers.</li>
-              <li>Owned large portions of the unauthenticated customer-facing site with React, TypeScript, Next.js, and Node.js (deployed on Vercel).</li>
-            </ul>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5">
+                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+                  <p class="text-xs italic" style="color: var(--ink-faint);">Product Management SaaS</p>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li>Rebuilt/modernized major parts of <code>asana.com</code> from PHP to React, improving maintainability and shipping velocity.</li>
+                    <li>Built Edit-on-Glass application supporting continuous integration and internationalization for global customers.</li>
+                    <li>Owned large portions of the unauthenticated customer-facing site with React, TypeScript, Next.js, and Node.js (deployed on Vercel).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-        </details>
+        </div>
 
         <!-- Capital One -->
-        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
-          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Principal Engineer</span>
               <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
               <span class="font-medium" style="color: var(--terracotta);">Capital One</span>
             </div>
-            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
-              <span>2016 – 2020</span>
+            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="w-28 text-right">2016 – 2020</span>
               <span class="chevron inline-block">›</span>
             </div>
-          </summary>
-          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-            <ul class="list-disc pl-5 space-y-1.5">
-              <li>Created and led the Enterprise Tag Management team (4 engineers), owning a cross-functional platform and federated cross-LOB repo.</li>
-              <li>Spearheaded AB-Testing on the Homepage/Digital Experimentation team — rebuilt the contracted tool in-house (Angular/Node/MongoDB POC) and set company-wide standards.</li>
-              <li>Built customer-facing front-end apps and a real-time Node/Express/Socket.io dashboard consuming Kafka topics.</li>
-            </ul>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5">
+                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li>Created and led the Enterprise Tag Management team (4 engineers), owning a cross-functional platform and federated cross-LOB repo.</li>
+                    <li>Spearheaded AB-Testing on the Homepage/Digital Experimentation team — rebuilt the contracted tool in-house (Angular/Node/MongoDB POC) and set company-wide standards.</li>
+                    <li>Built customer-facing front-end apps and a real-time Node/Express/Socket.io dashboard consuming Kafka topics.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-        </details>
+        </div>
 
         <!-- Qubit & Early -->
-        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
-          <summary class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Front-End Engineer &amp; Contract</span>
               <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
               <span class="font-medium" style="color: var(--terracotta);">Qubit / Self-Employed</span>
             </div>
-            <div class="flex items-center gap-2 text-xs font-mono-clean" style="color: var(--ink-faint);">
-              <span>2013 – 2016</span>
+            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="w-28 text-right">2013 – 2016</span>
               <span class="chevron inline-block">›</span>
             </div>
-          </summary>
-          <div class="mt-3 pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-            <ul class="list-disc pl-5 space-y-1.5">
-              <li>First engineer in Qubit’s West Coast office; hired, led, and mentored engineers collaborating with London and New York teams.</li>
-              <li>Sonoma State University — B.S. in Chemistry, minors in Astronomy &amp; Sociology (2013). AWS Solutions Architect – Associate (2024).</li>
-            </ul>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5">
+                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li>First engineer in Qubit’s West Coast office; hired, led, and mentored engineers collaborating with London and New York teams.</li>
+                    <li>Sonoma State University — B.S. in Chemistry, minors in Astronomy &amp; Sociology (2013). AWS Solutions Architect – Associate (2024).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-        </details>
+        </div>
       </div>
     </section>
 
-    <!-- HOW I WORK (Short, Human, Zero Buzzwords) -->
+    <!-- HOW I WORK (Animated Expandable Cards) -->
     <section id="how-i-work" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
       <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">How I Work</h2>
 
-      <div class="grid sm:grid-cols-2 gap-4">
-        <div class="rounded-xl border p-5 bg-white space-y-1.5" style="border-color: var(--border);">
-          <h3 class="font-serif-display text-lg font-semibold">Don’t have a work self and a real self.</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
-            Ask coworkers what they’d do if they won the lottery, if they have a tattoo, or how their heart is. We spend too much of our lives at work to show up as half a person.
+      <div id="hiw-stage">
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="0">
+          <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
+            <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Don't have a work self and a real self.</h3>
+            <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
+          </div>
+          <p class="hiw-body line-clamp-2 text-sm leading-relaxed" style="color: var(--ink-muted);">
+            Pry into the lives of the people you see everyday. Don't just ask them about the weekend/ their holiday plans/ if they got a new haircut. Ask them what they would do if they won the lottery/ if they have a tattoo/ how their heart is. We all spend so much of our life at work, spend it being your whole self.
           </p>
-        </div>
+          <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
+        </button>
 
-        <div class="rounded-xl border p-5 bg-white space-y-1.5" style="border-color: var(--border);">
-          <h3 class="font-serif-display text-lg font-semibold">If there are dishes in the sink, do them.</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
-            Care about your coworkers, your projects, and the integrity of your code. Race to take responsibility when things go wrong.
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="1">
+          <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
+            <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Conflict breeds intimacy</h3>
+            <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
+          </div>
+          <p class="hiw-body line-clamp-2 text-sm leading-relaxed" style="color: var(--ink-muted);">
+            It is a paradox but I have found it to be true. Some of those whom's throats I have been at are now my closest friends. I don't quite know why. Maybe because apologizing later requires a significant amount of vulnerability. Maybe because we get a glimpse into someone's psyche when they are angry, IDK. But don't be afraid of conflict, don't be afraid of getting upset and speaking your mind, and be equally fearless of apologizing and hugging it out.
           </p>
-        </div>
+          <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
+        </button>
 
-        <div class="rounded-xl border p-5 bg-white space-y-1.5" style="border-color: var(--border);">
-          <h3 class="font-serif-display text-lg font-semibold">Conflict breeds intimacy.</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
-            Some of my closest friends are people I’ve argued passionately with at work. Speak your mind — and be equally fearless about apologizing and hugging it out.
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="2">
+          <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
+            <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Take 100% responsibility</h3>
+            <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
+          </div>
+          <p class="hiw-body line-clamp-2 text-sm leading-relaxed" style="color: var(--ink-muted);">
+            You should race to take responsibility when something goes wrong. When shit hits the fan and fingers start looking for someone to point at, don't shy away. Ask yourself, first, if you caused it / could have prevented it / can make it better next time.
           </p>
-        </div>
+          <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
+        </button>
 
-        <div class="rounded-xl border p-5 bg-white space-y-1.5" style="border-color: var(--border);">
-          <h3 class="font-serif-display text-lg font-semibold">Let imperfect work be witnessed.</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">
-            Perfectionism kept my old music stuck on a hard drive. Ship the thing, learn from real usage, and make room for the next idea.
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="3">
+          <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
+            <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Struggle</h3>
+            <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
+          </div>
+          <p class="hiw-body line-clamp-2 text-sm leading-relaxed" style="color: var(--ink-muted);">
+            Look it up, search for it in slack, read the docs entirely, step through the code, google it! Engineers are hired for our ability to solve problems. If your first solution to a problem is to post your issue in a support channel or ping someone else about it then you are depriving yourself of the knowledge gained by trying to figure it out yourself. Despite what you were taught in school, there are indeed stupid questions and before you ask them, see if the answer isn't already posted somewhere.
           </p>
+          <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
+        </button>
+
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="4">
+          <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
+            <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Care about your work</h3>
+            <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
+          </div>
+          <p class="hiw-body line-clamp-2 text-sm leading-relaxed" style="color: var(--ink-muted);">
+            Work life balance is important but the reality is that you spend a lot of your day, and possibly the best years of your life, at work. Care about it. You don't have to care about the success of the company to care about your work. Care about your coworkers, your projects, the integrity of your code, etc. If there are dishes in the sink, do them. If there is trash on the ground, pick it up. Put at least some of your heart into what you do for money.
+          </p>
+          <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
+        </button>
+
+        <button type="button" class="hiw-card rounded-xl border p-4 sm:p-5 bg-white text-left flex flex-col overflow-hidden cursor-pointer focus:outline-none" style="border-color: var(--border);" data-hiw-idx="5">
+          <div class="flex items-start justify-between gap-2 shrink-0 pb-1.5">
+            <h3 class="font-serif-display text-[15px] sm:text-base font-semibold leading-snug">Don't worry about promotions</h3>
+            <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
+          </div>
+          <p class="hiw-body line-clamp-2 text-sm leading-relaxed" style="color: var(--ink-muted);">
+            Yes they feel good, and it is a bit more money, but making it an ultimate goal will fill you with resentment and anxiety. Measuring your worth and contribution by it will suck the enjoyment out of your job. Instead, get to work each day and ask yourself, "What can I learn? What can I practice? Who can I help?"
+          </p>
+          <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
+        </button>
+      </div>
+
+      <!-- Subtle Easter Egg (2015 Archive) -->
+      <div class="acc-item pt-1">
+        <button type="button" class="acc-trigger inline-flex items-center gap-2 text-xs font-mono-clean cursor-pointer focus:outline-none group" style="color: var(--ink-faint);">
+          <span class="twinkle" style="color: var(--terracotta);">✦</span>
+          <span class="group-hover:text-[#AE472F] transition-colors underline decoration-dotted underline-offset-4">My ethos / self reminders</span>
+          <span class="chevron inline-block">›</span>
+        </button>
+        <div class="acc-panel">
+          <div class="acc-panel-inner">
+            <div class="pt-4">
+              <div class="rounded-xl border p-5 sm:p-6 bg-white space-y-5" style="border-color: var(--border);">
+                <p class="text-sm font-medium" style="color: var(--ink);">I wrote this ethos while learning to code seriously in 2014 and I like to come back to it now and then.</p>
+
+                <div class="space-y-4 text-sm leading-relaxed" style="color: var(--ink-muted);">
+                  <div>
+                    <h4 class="font-serif-display text-base font-semibold mb-1" style="color: var(--ink);">Being an island is a waste.</h4>
+                    <p>Understandably people like to experience the feeling and credit of single-handedly solving an issue all by themselves but never asking for help or being unwilling to accept advice from others is not a good practice. Having a good network of people willing to show you how to do something can save you hours of trying to reinvent the wheel. It’s worth utilizing them.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-serif-display text-base font-semibold mb-1" style="color: var(--ink);">It is supposed to be hard.</h4>
+                    <p>Feeling lost and uncomfortable are the hard feelings that come with learning something. It’s easy to interpret these feelings as something being wrong, like thinking that you may not be smart enough to understand what you’re trying to learn. This is probably not the case. There is nothing to be done about these feelings. Just sit with them and know that they are normal.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-serif-display text-base font-semibold mb-1" style="color: var(--ink);">Practice over talent.</h4>
+                    <p>Everyone starts out being bad at it. “It” can be coding, performing music, math, cooking, building a shed, anything. Steve Wozniak, Mozart, Frank Geary, Thomas Keller; all had to practice. Our society fetishizes innate talent but everyone who is better than you at something is so because they practiced. Don’t be fooled into thinking you don’t have the mind/gift/temperament for something because the person next to you can do it effortlessly. You have to practice to be good at something. You have to practice a lot to master something.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-serif-display text-base font-semibold mb-1" style="color: var(--ink);">Take your time.</h4>
+                    <p>Often people will see a large problem in front of them and throw their hands up claiming the solution is beyond them. Taking some time to understand how things work is 90% of the solution.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-serif-display text-base font-semibold mb-1" style="color: var(--ink);">Fail fast.</h4>
+                    <p>Failing results in two things. Firstly, it allows you to adjust your workflow. You can identify your misunderstanding about the system quickly and change it. Secondly, eventually, it reduces your fear of failing which is powerful. Letting go of the fear of failing allows you to attempt anything. Fear of failure has almost no value.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-serif-display text-base font-semibold mb-1" style="color: var(--ink);">Keep your house clean.</h4>
+                    <p>What I mean by this is don’t let small issues turn into big ones, nip things in the bud. This pertains to your code as well as interpersonal dynamics while working with others. People shy from this for many reasons; it seems like a bad ROI, it’s awkward to bring up upset feelings with others, etc. However, problems rarely solve themselves and almost always get worse if they are neglected.</p>
+                  </div>
+
+                  <div>
+                    <h4 class="font-serif-display text-base font-semibold mb-1" style="color: var(--ink);">Be nice, be patient, be kind.</h4>
+                    <p>This is the most important one. Your most valuable currency is how you affect other people. Being right doesn’t win you as many points as being reasonable and flexible. If you are generally new and terrible at what you do, your kindness and likability can carry you far. If you are awesome at what you do but in general you act like an asshole then you better be really fricken awesome at what you do because people will only be tolerating your presence because of your skill. So remember, be nice, be patient, be kind.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- COMMON INTERVIEW QUESTIONS -->
     <section id="interview-questions" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
-      <div class="flex items-baseline justify-between">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Common Interview Questions</h2>
-        <span class="text-xs" style="color: var(--ink-faint);">Click any question to read</span>
-      </div>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Common Interview Questions</h2>
 
       <div class="space-y-3">
-        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
-          <summary class="flex items-center justify-between gap-4">
+        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
             <span class="font-semibold text-sm sm:text-base">What have you been working on lately?</span>
             <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
-          </summary>
-          <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-            Written answer coming soon.
-          </p>
-        </details>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5">
+                <p class="pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+                  Written answer coming soon.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
-          <summary class="flex items-center justify-between gap-4">
+        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
             <span class="font-semibold text-sm sm:text-base">What are you looking for in your next role?</span>
             <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
-          </summary>
-          <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-            Written answer coming soon.
-          </p>
-        </details>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5">
+                <p class="pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+                  Written answer coming soon.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
-          <summary class="flex items-center justify-between gap-4">
+        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
             <span class="font-semibold text-sm sm:text-base">Would you be willing to relocate or work in-office?</span>
             <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
-          </summary>
-          <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-            Written answer coming soon.
-          </p>
-        </details>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5">
+                <p class="pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+                  Written answer coming soon.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <details class="rounded-xl border p-5 bg-white hover-lift" style="border-color: var(--border);">
-          <summary class="flex items-center justify-between gap-4">
+        <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
             <span class="font-semibold text-sm sm:text-base">What is your compensation range?</span>
             <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
-          </summary>
-          <p class="mt-3 pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-            Written answer coming soon.
-          </p>
-        </details>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5">
+                <p class="pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
+                  Written answer coming soon.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -467,12 +660,31 @@
           <div class="space-y-5">
             <!-- Spotify Albums -->
             <div class="grid sm:grid-cols-2 gap-4">
-              <div class="rounded-xl overflow-hidden" style="min-height: 352px;">
-                <div id="sp-embed-0"></div>
-              </div>
-              <div class="rounded-xl overflow-hidden" style="min-height: 352px;">
-                <div id="sp-embed-1"></div>
-              </div>
+              ${['A Pack of Wolves', 'Girls in Suede'].map((album, idx) => `
+                <div class="relative rounded-xl overflow-hidden border" style="height: 352px; border-color: var(--border); background-color: var(--paper);">
+                  <div id="sp-skel-${idx}" class="absolute inset-0 z-10 p-4 flex flex-col justify-between transition-opacity duration-300 pointer-events-none" style="background-color: var(--paper);">
+                    <div class="flex items-center gap-3.5">
+                      <div class="w-20 h-20 rounded-lg sp-shimmer shrink-0"></div>
+                      <div class="flex-1 space-y-2">
+                        <div class="h-3.5 w-3/4 rounded sp-shimmer"></div>
+                        <div class="h-2.5 w-1/2 rounded sp-shimmer"></div>
+                        <div class="text-[10px] font-mono-clean pt-1" style="color: var(--ink-faint);">Loading ${album}…</div>
+                      </div>
+                    </div>
+                    <div class="space-y-2.5">
+                      <div class="h-3 w-full rounded sp-shimmer"></div>
+                      <div class="h-3 w-5/6 rounded sp-shimmer"></div>
+                      <div class="h-3 w-4/5 rounded sp-shimmer"></div>
+                      <div class="h-3 w-2/3 rounded sp-shimmer"></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border);">
+                      <div class="h-2.5 w-24 rounded sp-shimmer"></div>
+                      <div class="w-8 h-8 rounded-full sp-shimmer"></div>
+                    </div>
+                  </div>
+                  <div id="sp-embed-${idx}" class="w-full h-full"></div>
+                </div>
+              `).join('')}
             </div>
 
             <!-- Lower Diamond Music Videos -->
@@ -515,7 +727,7 @@
       cooking: {
         eyebrow: '',
         title: 'Cooking',
-        copy: 'Decades spent in the kitchen and working in restaurants has cured me of an interest in fine dining or restaurant hopping. Getting to cook for my wife, friends, and family is a privilege, and because of this I also do the dishes. The photos below are a tiny peephole into my time spent in the kitchen and capture moments of joy and contentment I had while preparing something to eat. I have gone through phases of bread and pizza, hunks of meat and wine, handmade pasta and long simmering sauces, but I am most content picking something from the garden and eating it shortly after.',
+        copy: "Cooking for my wife, friends, and family is a privilege. The photos below offer a peephole into that world, though they're often less about the skill of cooking than the pleasure of paying attention: striations in a piece of fish, a lemon picked with its single leaf intact, something grown in my backyard. I've explored plenty of culinary phases, but over time I've become less interested in what I can make of an ingredient than in what it has to offer in the first place. To borrow a sentiment from Anthony Bourdain, good cooking is about recognizing what's already beautiful and just not fucking it up.",
         photos: [
           { src: 'images/cooking/cook-07.jpg', caption: '' },
           { src: 'images/cooking/cook-01.jpg', caption: '' },
@@ -541,7 +753,6 @@
           { src: 'images/cooking/cook-23.jpg', caption: '' },
           { src: 'images/cooking/cook-24.jpg', caption: '' },
           { src: 'images/cooking/cook-25.jpg', caption: '' },
-          { src: 'images/cooking/cook-26.jpg', caption: '' },
           { src: 'images/cooking/cook-27.jpg', caption: '' },
           { src: 'images/cooking/cook-28.jpg', caption: '' },
           { src: 'images/cooking/cook-29.jpg', caption: '' },
@@ -598,27 +809,65 @@
         ]
       },
       construction: {
-        eyebrow: 'Table Saw & Drywall',
+        eyebrow: '',
         title: 'Construction projects on my house or friends’ homes',
-        copy: 'From gutting a falling-apart Sebastopol bathroom to helping friends build things out — if it needs framing, tiling, or wiring, I’m in.',
-        media: `
-          <div class="rounded-lg border border-dashed p-6 text-center text-xs font-mono-clean" style="background-color: var(--paper); border-color: var(--border); color: var(--ink-faint);">
-            Carousel ready — drop photos into images/construction/
-          </div>`
+        copy: "Construction pics are boring without context, so here are snapshots of the last 10 years of me biting off more than I can chew again and again. It started with Nik and I’s first house in Oakland — it was 125 years old and falling apart, but it was cheap and I learned a lot!",
+        photos: [
+          { src: 'images/construction/const-01.jpg', caption: '' },
+          { src: 'images/construction/const-02.jpg', caption: '' },
+          { src: 'images/construction/const-16.jpg', caption: '' },
+          { src: 'images/construction/const-13.jpg', caption: '' },
+          { src: 'images/construction/const-14.jpg', caption: '' },
+          { src: 'images/construction/const-15.jpg', caption: '' },
+          { src: 'images/construction/const-21.jpg', caption: '' },
+          { src: 'images/construction/const-20.jpg', caption: '' },
+          { src: 'images/construction/const-22.jpg', caption: '' },
+          { src: 'images/construction/const-23.jpg', caption: '' },
+          { src: 'images/construction/const-25.jpg', caption: '' },
+          { src: 'images/construction/const-24.jpg', caption: '' },
+          { src: 'images/construction/const-26.jpg', caption: '' },
+          { src: 'images/construction/const-27.jpg', caption: '' },
+          { src: 'images/construction/const-28.jpg', caption: '' },
+          { src: 'images/construction/const-03.jpg', caption: '' },
+          { src: 'images/construction/const-04.jpg', caption: '' },
+          { src: 'images/construction/const-05.jpg', caption: '' },
+          { src: 'images/construction/const-06.jpg', caption: '' },
+          { src: 'images/construction/const-07.jpg', caption: '' },
+          { src: 'images/construction/const-08.jpg', caption: '' },
+          { src: 'images/construction/const-09.jpg', caption: '' },
+          { src: 'images/construction/const-10.jpg', caption: '' },
+          { src: 'images/construction/const-11.jpg', caption: '' },
+          { src: 'images/construction/const-12.jpg', caption: '' },
+          { src: 'images/construction/const-17.jpg', caption: '' },
+          { src: 'images/construction/const-18.jpg', caption: '' },
+          { src: 'images/construction/const-19.jpg', caption: '' },
+          { src: 'images/construction/const-29.jpg', caption: '' },
+          { src: 'images/construction/const-30.jpg', caption: '' }
+        ]
       },
       cars: {
-        eyebrow: 'Engine to Headliner',
-        title: '’65 Chevy Impala & ’79 Fiat Spider',
-        copy: 'I taught myself to work on cars and spent two years restoring both from engine to headliner. Turns out troubleshooting a carburetor and debugging stale React state use the exact same brain.',
-        media: `
-          <div class="grid grid-cols-2 gap-3 text-xs font-mono-clean" style="color: var(--ink-faint);">
-            <div class="aspect-[4/3] rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">
-              Photo slot: ’65 Chevy Impala
-            </div>
-            <div class="aspect-[4/3] rounded-lg border border-dashed flex items-center justify-center p-3 text-center" style="background-color: var(--paper); border-color: var(--border);">
-              Photo slot: ’79 Fiat Spider
-            </div>
-          </div>`
+        eyebrow: '',
+        title: '’79 Fiat Spider',
+        copy: "I started working on cars at 16, mainly out of necessity after crashing them or burning out the clutch. Some of the cool rides I’ve owned and restored: a Volkswagen Squareback, ’65 Impala, Suzuki GS 850 motorcycle, and now this 1979 Fiat Spider.",
+        photos: [
+          { src: 'images/cars/car-08.jpg', caption: '' },
+          { src: 'images/cars/car-01.jpg', caption: 'how it started' },
+          { src: 'images/cars/car-02.jpg', caption: 'had to get it running first' },
+          { src: 'images/cars/car-03.jpg', caption: '' },
+          { src: 'images/cars/car-04.jpg', caption: '' },
+          { src: 'images/cars/car-17.jpg', caption: 'I had a shop modify the body and paint it.' },
+          { src: 'images/cars/car-05.jpg', caption: '' },
+          { src: 'images/cars/car-16.jpg', caption: 'got rid of the bumpers, cleaned up any dings' },
+          { src: 'images/cars/car-15.jpg', caption: '' },
+          { src: 'images/cars/car-13.jpg', caption: 'Painted it red, baby!' },
+          { src: 'images/cars/car-14.jpg', caption: 'Everyone tells you not to change the original color but you gotta go with your gut' },
+          { src: 'images/cars/car-06.jpg', caption: '' },
+          { src: 'images/cars/car-09.jpg', caption: 'Removing seats to put in the carpet' },
+          { src: 'images/cars/car-11.jpg', caption: '' },
+          { src: 'images/cars/car-07.jpg', caption: '' },
+          { src: 'images/cars/car-10.jpg', caption: '' },
+          { src: 'images/cars/car-12.jpg', caption: '2 years later, negronis to match' }
+        ]
       },
       tattoos: {
         eyebrow: '',
@@ -635,20 +884,18 @@
           { src: 'images/tattoos/tattoo-09.jpg', caption: '' },
           { src: 'images/tattoos/tattoo-11.jpg', caption: '' },
           { src: 'images/tattoos/tattoo-05.jpg', caption: '' },
+          { src: 'images/tattoos/tattoo-13.jpg', caption: '' },
           { src: 'images/tattoos/tattoo-10.jpg', caption: '' },
           { src: 'images/tattoos/tattoo-01.jpg', caption: '' }
         ]
-      },
-      flying: {
-        eyebrow: 'Conquering Fear',
-        title: 'Taking up flying',
-        copy: 'I started learning to fly partly to conquer my fear of it. Pre-flight checklists, weather judgment, and staying calm when things get noisy translate surprisingly well to shipping software.',
-        media: ''
       },
       italy: {
         eyebrow: 'Veni Vidi Eden',
         title: 'Moving to Rome with Nikki & Walter',
         copy: 'In 2025 my wife Nikki and I sold our house in California, packed up our cat Walter, and moved to Rome. I’ve been immersing myself in Italian and writing a sparse, unfiltered journal about it.',
+        photos: [
+          { src: 'images/italy/italy-01.jpg', caption: '' }
+        ],
         media: `
           <a href="https://venividieden.com/" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-white" style="background-color: var(--terracotta);">
             Read Veni Vidi Eden ↗
@@ -1089,8 +1336,17 @@
       spAlbumUris.forEach((uri, idx) => {
         const el = document.getElementById(`sp-embed-${idx}`);
         if (!el) return;
+        const hideSkel = () => {
+          const skel = document.getElementById(`sp-skel-${idx}`);
+          if (skel) skel.classList.add('opacity-0');
+        };
+        const skelFallback = setTimeout(hideSkel, 3500);
         IFrameAPI.createController(el, { uri, width: '100%', height: 352 }, (controller) => {
           spControllers[idx] = controller;
+          controller.addListener('ready', () => {
+            clearTimeout(skelFallback);
+            hideSkel();
+          });
           controller.addListener('playback_update', (e) => {
             const playing = !e.data.isPaused;
             const wasPlaying = spIsPlaying[idx];
@@ -1118,6 +1374,129 @@
     }
 
     document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+
+    // Smooth accordion toggle for Experience roles
+    document.querySelectorAll('.acc-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.acc-item')?.classList.toggle('open');
+      });
+    });
+
+    // Smooth absolute-geometry stage for How I Work cards
+    let activeHiwIdx = null;
+
+    function measureExpandedHiwHeight(card, W) {
+      const clone = card.cloneNode(true);
+      clone.classList.add('no-anim');
+      clone.style.position = 'absolute';
+      clone.style.visibility = 'hidden';
+      clone.style.pointerEvents = 'none';
+      clone.style.left = '0px';
+      clone.style.top = '0px';
+      clone.style.width = `${W}px`;
+      clone.style.height = 'auto';
+      clone.querySelector('.hiw-body')?.classList.remove('line-clamp-2');
+      clone.querySelector('.hiw-more')?.classList.add('hidden');
+      clone.querySelector('.hiw-close')?.classList.remove('hidden');
+      const stage = document.getElementById('hiw-stage');
+      stage.appendChild(clone);
+      const h = Math.ceil(clone.offsetHeight);
+      clone.remove();
+      return h;
+    }
+
+    function layoutHiwStage(targetIdx, animate = true) {
+      const stage = document.getElementById('hiw-stage');
+      if (!stage) return;
+      const cards = Array.from(stage.querySelectorAll('.hiw-card'));
+      const W = stage.clientWidth;
+      if (!W || !cards.length) return;
+
+      const gap = 14;
+      const cols = W < 440 ? 1 : 2;
+      const cardW = (W - (cols - 1) * gap) / cols;
+      const collapsedH = 144;
+
+      cards.forEach(c => c.classList.toggle('no-anim', !animate));
+
+      if (targetIdx === null) {
+        cards.forEach((card, i) => {
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          card.style.left = `${col * (cardW + gap)}px`;
+          card.style.top = `${row * (collapsedH + gap)}px`;
+          card.style.width = `${cardW}px`;
+          card.style.height = `${collapsedH}px`;
+          card.style.zIndex = '1';
+          card.style.borderColor = 'var(--border)';
+          card.querySelector('.hiw-body')?.classList.add('line-clamp-2');
+          card.querySelector('.hiw-more')?.classList.remove('hidden');
+          card.querySelector('.hiw-close')?.classList.add('hidden');
+        });
+        const totalRows = Math.ceil(cards.length / cols);
+        stage.style.height = `${totalRows * collapsedH + (totalRows - 1) * gap}px`;
+      } else {
+        const activeCard = cards[targetIdx];
+        const expandedH = measureExpandedHiwHeight(activeCard, W);
+        let subIdx = 0;
+
+        cards.forEach((card, i) => {
+          if (i === targetIdx) {
+            card.style.left = '0px';
+            card.style.top = '0px';
+            card.style.width = `${W}px`;
+            card.style.height = `${expandedH}px`;
+            card.style.zIndex = '10';
+            card.style.borderColor = 'var(--terracotta)';
+            card.querySelector('.hiw-body')?.classList.remove('line-clamp-2');
+            card.querySelector('.hiw-more')?.classList.add('hidden');
+            card.querySelector('.hiw-close')?.classList.remove('hidden');
+          } else {
+            const col = subIdx % cols;
+            const row = Math.floor(subIdx / cols);
+            card.style.left = `${col * (cardW + gap)}px`;
+            card.style.top = `${expandedH + gap + row * (collapsedH + gap)}px`;
+            card.style.width = `${cardW}px`;
+            card.style.height = `${collapsedH}px`;
+            card.style.zIndex = '2';
+            card.style.borderColor = 'var(--border)';
+            card.querySelector('.hiw-body')?.classList.add('line-clamp-2');
+            card.querySelector('.hiw-more')?.classList.remove('hidden');
+            card.querySelector('.hiw-close')?.classList.add('hidden');
+            subIdx++;
+          }
+        });
+        const subRows = Math.ceil((cards.length - 1) / cols);
+        stage.style.height = `${expandedH + gap + subRows * collapsedH + (subRows - 1) * gap}px`;
+      }
+
+      if (!animate) {
+        stage.offsetHeight;
+        cards.forEach(c => c.classList.remove('no-anim'));
+      }
+    }
+
+    (function initHiwStage() {
+      const stage = document.getElementById('hiw-stage');
+      if (!stage) return;
+
+      requestAnimationFrame(() => layoutHiwStage(null, false));
+
+      stage.querySelectorAll('.hiw-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const idx = parseInt(card.dataset.hiwIdx, 10);
+          activeHiwIdx = activeHiwIdx === idx ? null : idx;
+          layoutHiwStage(activeHiwIdx, true);
+        });
+      });
+
+      let lastHiwWidth = stage.clientWidth;
+      new ResizeObserver(() => {
+        if (!stage.clientWidth || stage.clientWidth === lastHiwWidth) return;
+        lastHiwWidth = stage.clientWidth;
+        layoutHiwStage(activeHiwIdx, false);
+      }).observe(stage);
+    })();
   </script>
 </body>
 </html>
