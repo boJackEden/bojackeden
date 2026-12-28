@@ -97,10 +97,13 @@
 
     /* Highlighted interactive underline */
     .story-trigger {
-      border-bottom: 1.5px dotted var(--terracotta);
+      display: inline;
+      text-decoration: underline dotted var(--terracotta);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
-      padding: 0 2px;
+      padding: 0 1px;
       border-radius: 2px;
     }
     .story-trigger:hover,
@@ -201,21 +204,21 @@
 
   <!-- Minimal Top Bar -->
   <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: rgba(250, 247, 242, 0.88); border-color: var(--border);">
-    <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
-      <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="flex items-center gap-2 font-serif-display text-lg font-semibold tracking-tight">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <a href="#top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="flex items-center gap-2 font-serif-display text-base sm:text-lg font-semibold tracking-tight whitespace-nowrap shrink-0">
         <span class="twinkle text-sm" style="color: var(--terracotta);">✦</span>
         <span>Eden Mazzola</span>
       </a>
 
       <nav class="flex items-center gap-3.5 sm:gap-5 text-xs sm:text-sm" style="color: var(--ink-muted);">
-        <a href="#work" class="hover:text-[#AE472F] transition-colors">Work</a>
-        <a href="#how-i-work" class="hover:text-[#AE472F] transition-colors">How I Work</a>
-        <a href="#interview-questions" class="hover:text-[#AE472F] transition-colors">FAQ</a>
+        <a href="#work" class="hidden sm:inline hover:text-[#AE472F] transition-colors">Work</a>
+        <a href="#how-i-work" class="hidden sm:inline hover:text-[#AE472F] transition-colors">How I Work</a>
+        <a href="#interview-questions" class="hidden sm:inline hover:text-[#AE472F] transition-colors">FAQ</a>
         <div id="email-morph" class="inline-flex items-center rounded-md text-xs font-medium text-white overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" style="background-color: var(--terracotta);">
           <button id="email-btn" type="button" aria-expanded="false" class="px-3 py-1 cursor-pointer focus:outline-none whitespace-nowrap">
             Email
           </button>
-          <div id="email-expanded" class="hidden items-center gap-2 px-3 py-1 whitespace-nowrap">
+          <div id="email-expanded" class="hidden items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 whitespace-nowrap">
             <a href="mailto:mazzolaeden@gmail.com" class="font-mono-clean text-[11px] sm:text-xs hover:underline underline-offset-2 text-white">mazzolaeden@gmail.com</a>
             <button id="email-copy-btn" type="button" aria-label="Copy email address" title="Copy email" class="p-0.5 rounded hover:bg-white/20 cursor-pointer focus:outline-none transition-colors flex items-center justify-center">
               <svg id="email-copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -235,27 +238,27 @@
         <span>Bay Area CA / New York NY</span>
       </div>
 
-      <h1 class="font-serif-display text-4xl sm:text-5xl leading-[1.1] tracking-tight">
+      <h1 class="font-serif-display text-3xl sm:text-5xl leading-[1.12] tracking-tight">
         Senior Full-Stack &amp; Mobile Engineer.
-        <span class="italic" style="color: var(--terracotta);">AI-Native Builder.</span>
+        <span class="italic inline-block" style="color: var(--terracotta);">AI-Native Builder.</span>
       </h1>
 
       <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-muted);">
         I’m a product engineer by inclination: I like building things and seeing them through from idea to execution. That means everything from roadmapping and mobile apps to backend APIs, databases, and web applications. Before software, I studied chemistry, tended bar, and
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="rockstar">took a shot at being a rockstar</button>.
+        <span role="button" tabindex="0" class="story-trigger" data-drawer="rockstar">took a shot at being a rockstar</span>.
       </p>
 
       <p class="text-base sm:text-lg leading-relaxed" style="color: var(--ink-muted);">
         Because I spend so much of work in front of a screen, outside of work I am a Luddite. My personal projects include
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="cooking">cooking</button>,
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="gardening">gardening</button>,
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="tattoos">home tattooing</button>,
+        <span role="button" tabindex="0" class="story-trigger" data-drawer="cooking">cooking</span>,
+        <span role="button" tabindex="0" class="story-trigger" data-drawer="gardening">gardening</span>,
+        <span role="button" tabindex="0" class="story-trigger" data-drawer="tattoos">home tattooing</span>,
         and
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="construction">construction projects on my house or friends’ homes</button>.
+        <span role="button" tabindex="0" class="story-trigger" data-drawer="construction">construction projects on my house or friends’ homes</span>.
         I have restored a few cars, the current project being a
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="cars">’79 Fiat Spider</button>.
+        <span role="button" tabindex="0" class="story-trigger" data-drawer="cars">’79 Fiat Spider</span>.
         I learned to fly to overcome my lifelong fear of flying and to make the most of our time in
-        <button type="button" class="story-trigger font-inherit text-left" data-drawer="italy">Italy</button>
+        <span role="button" tabindex="0" class="story-trigger" data-drawer="italy">Italy</span>
         with my wife and cat.
       </p>
 
@@ -321,14 +324,14 @@
       <div class="space-y-3">
         <!-- Somethings (Open by default) -->
         <div class="acc-item open rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
-          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Lead Full-Stack Mobile Engineer</span>
-              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
-              <span class="font-medium" style="color: var(--terracotta);">Somethings</span>
+              <span class="hidden sm:inline mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="block sm:inline font-medium text-sm sm:text-base" style="color: var(--terracotta);">Somethings</span>
             </div>
-            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
-              <span class="w-28 text-right">2025 – Present</span>
+            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="sm:w-28 sm:text-right">2025 – Present</span>
               <span class="chevron inline-block">›</span>
             </div>
           </button>
@@ -350,14 +353,14 @@
 
         <!-- Big Health -->
         <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
-          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Senior Full-Stack Mobile Engineer</span>
-              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
-              <span class="font-medium" style="color: var(--terracotta);">Big Health</span>
+              <span class="hidden sm:inline mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="block sm:inline font-medium text-sm sm:text-base" style="color: var(--terracotta);">Big Health</span>
             </div>
-            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
-              <span class="w-28 text-right">2022 – 2025</span>
+            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="sm:w-28 sm:text-right">2022 – 2025</span>
               <span class="chevron inline-block">›</span>
             </div>
           </button>
@@ -379,14 +382,14 @@
 
         <!-- Asana -->
         <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
-          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Senior Full-Stack Engineer</span>
-              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
-              <span class="font-medium" style="color: var(--terracotta);">Asana</span>
+              <span class="hidden sm:inline mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="block sm:inline font-medium text-sm sm:text-base" style="color: var(--terracotta);">Asana</span>
             </div>
-            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
-              <span class="w-28 text-right">2020 – 2022</span>
+            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="sm:w-28 sm:text-right">2020 – 2022</span>
               <span class="chevron inline-block">›</span>
             </div>
           </button>
@@ -408,14 +411,14 @@
 
         <!-- Capital One -->
         <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
-          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Principal Engineer</span>
-              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
-              <span class="font-medium" style="color: var(--terracotta);">Capital One</span>
+              <span class="hidden sm:inline mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="block sm:inline font-medium text-sm sm:text-base" style="color: var(--terracotta);">Capital One</span>
             </div>
-            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
-              <span class="w-28 text-right">2016 – 2020</span>
+            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="sm:w-28 sm:text-right">2016 – 2020</span>
               <span class="chevron inline-block">›</span>
             </div>
           </button>
@@ -436,14 +439,14 @@
 
         <!-- Qubit & Early -->
         <div class="acc-item rounded-xl border bg-white hover-lift overflow-hidden" style="border-color: var(--border);">
-          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-wrap items-center justify-between gap-2 cursor-pointer focus:outline-none">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
               <span class="font-semibold text-base">Front-End Engineer &amp; Contract</span>
-              <span class="mx-1.5" style="color: var(--ink-faint);">·</span>
-              <span class="font-medium" style="color: var(--terracotta);">Qubit / Self-Employed</span>
+              <span class="hidden sm:inline mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="block sm:inline font-medium text-sm sm:text-base" style="color: var(--terracotta);">Qubit / Self-Employed</span>
             </div>
-            <div class="flex items-center gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
-              <span class="w-28 text-right">2013 – 2016</span>
+            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="sm:w-28 sm:text-right">2013 – 2016</span>
               <span class="chevron inline-block">›</span>
             </div>
           </button>
@@ -951,6 +954,12 @@
     }
 
     triggers.forEach(btn => {
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          btn.click();
+        }
+      });
       btn.addEventListener('click', () => {
         const key = btn.dataset.drawer;
         if (activeKey === key) {
