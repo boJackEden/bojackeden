@@ -12,9 +12,7 @@
   <script defer src="images/blur-map.js"></script>
   <script>
     (function () {
-      const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) {
+      if (localStorage.getItem('theme') === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
@@ -1652,18 +1650,6 @@
         }
         localStorage.setItem('theme', next);
       });
-
-      const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-      if (mq && mq.addEventListener) {
-        mq.addEventListener('change', (e) => {
-          if (localStorage.getItem('theme')) return;
-          if (e.matches) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-          } else {
-            document.documentElement.removeAttribute('data-theme');
-          }
-        });
-      }
     })();
 
     // Smooth absolute-geometry stage for How I Work cards
