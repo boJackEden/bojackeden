@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eden Mazzola — Senior Full-Stack &amp; Mobile Engineer</title>
+  <meta name="description" content="Eden Mazzola — Senior Full-Stack &amp; Mobile Engineer. Product-minded builder across React Native, TypeScript, Next.js, Node.js, and Postgres." />
+  <meta property="og:title" content="Eden Mazzola — Senior Full-Stack &amp; Mobile Engineer" />
+  <meta property="og:description" content="Product-minded Senior Full-Stack &amp; Mobile Engineer building across React Native, TypeScript, Next.js, Node.js, and Postgres." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -252,6 +257,39 @@
       animation: shimmerSweep 1.5s ease-in-out infinite;
     }
 
+    /* Gated blur-wall & unlock modal */
+    .gated-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .gated-dummy {
+      filter: blur(5.5px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .gated-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: linear-gradient(to bottom, transparent, var(--paper-card) 85%);
+    }
+    #unlock-modal {
+      backdrop-filter: blur(6px);
+      background-color: rgba(22, 19, 17, 0.45);
+    }
+    @keyframes modalShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake {
+      animation: modalShake 320ms ease;
+    }
+
     /* Smooth absolute stage for How I Work cards */
     #hiw-stage {
       position: relative;
@@ -404,10 +442,11 @@
     <section id="work" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
       <div class="flex items-center justify-between gap-4">
         <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Experience</h2>
-        <a id="resume-dl-btn" href="Eden-Mazzola-Resume.pdf" download="Eden-Mazzola-Resume.pdf" class="inline-flex items-center justify-center rounded-md text-xs font-medium text-white overflow-hidden transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
+        <a id="resume-dl-btn" href="/api/resume" download="Eden-Mazzola-Resume.pdf" class="inline-flex items-center justify-center rounded-md text-xs font-medium text-white overflow-hidden transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
           <span id="resume-dl-default" class="inline-flex items-center gap-1.5 px-3 py-1 whitespace-nowrap">
-            Resume
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <svg id="resume-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Resume</span>
+            <svg id="resume-dl-icon" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           </span>
           <span id="resume-dl-done" class="hidden items-center gap-1.5 px-3 py-1 whitespace-nowrap">
             Downloaded
@@ -432,14 +471,21 @@
           </button>
           <div class="acc-panel">
             <div class="acc-panel-inner">
-              <div class="px-5 pb-5">
-                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-                  <p class="text-xs italic" style="color: var(--ink-faint);">Teen Mental Health &amp; Mentorship Platform</p>
-                  <ul class="list-disc pl-5 space-y-1.5">
-                    <li>Solo/lead mobile engineer owning the React Native / Expo app across iOS and Android, Expo SDK, and offline-first functionality for poor or no connection.</li>
-                    <li>Built flagship features end-to-end across the entire stack (React Native app, backend APIs, Postgres DB, and React mentor web app): the Hub (offline exercises, mixtapes, solo &amp; joint activities), Instagram-style Stories, Teen Wall, and teen-mentor activities (Hot Takes, Deep Thoughts, Connect Cards), driving first interactions and 7-day &amp; 90-day retention.</li>
-                    <li>Collaborated continuously with Design and Product from concept to launch, while meeting weekly with Commercial and Operations to align with state launches.</li>
-                  </ul>
+              <div class="px-5 pb-5" data-gate-role="somethings">
+                <div class="gated-wrap pt-3 border-t" style="border-color: var(--border);">
+                  <div class="gated-dummy text-sm space-y-2 leading-relaxed" style="color: var(--ink-muted);">
+                    <p class="text-xs italic">Platform &amp; Mobile Architecture</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                      <li>End-to-end ownership of flagship cross-platform mobile and web features across APIs and database.</li>
+                      <li>Architected offline-first data flows and shipped core user engagement surfaces with Product &amp; Design.</li>
+                    </ul>
+                  </div>
+                  <div class="gated-overlay">
+                    <button type="button" data-open-unlock class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background-color: var(--paper-card); border-color: var(--border); color: var(--terracotta);">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      Unlock details
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -461,14 +507,21 @@
           </button>
           <div class="acc-panel">
             <div class="acc-panel-inner">
-              <div class="px-5 pb-5">
-                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-                  <p class="text-xs italic" style="color: var(--ink-faint);">Digital Therapeutics</p>
-                  <ul class="list-disc pl-5 space-y-1.5">
-                    <li>Built a greenfield, customer-facing React Native mobile app (0 → 1) for depression treatment on a lean team, owning core architecture and implementation.</li>
-                    <li>Initiated and drove a ~9-month rebuild of the flagship React Native app for performance, maintainability, and long-term scalability.</li>
-                    <li>Partnered daily with Product and Design to define scope, break down ambiguous work, and iterate from real usage.</li>
-                  </ul>
+              <div class="px-5 pb-5" data-gate-role="bighealth">
+                <div class="gated-wrap pt-3 border-t" style="border-color: var(--border);">
+                  <div class="gated-dummy text-sm space-y-2 leading-relaxed" style="color: var(--ink-muted);">
+                    <p class="text-xs italic">Mobile Product &amp; Core Systems</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                      <li>Led greenfield mobile architecture and multi-quarter rebuild for performance and maintainability.</li>
+                      <li>Partnered daily with Product and Design to define scope and ship iterative improvements.</li>
+                    </ul>
+                  </div>
+                  <div class="gated-overlay">
+                    <button type="button" data-open-unlock class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background-color: var(--paper-card); border-color: var(--border); color: var(--terracotta);">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      Unlock details
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -490,14 +543,21 @@
           </button>
           <div class="acc-panel">
             <div class="acc-panel-inner">
-              <div class="px-5 pb-5">
-                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-                  <p class="text-xs italic" style="color: var(--ink-faint);">Product Management SaaS</p>
-                  <ul class="list-disc pl-5 space-y-1.5">
-                    <li>Rebuilt/modernized major parts of <code>asana.com</code> from PHP to React, improving maintainability and shipping velocity.</li>
-                    <li>Built Edit-on-Glass application supporting continuous integration and internationalization for global customers.</li>
-                    <li>Owned large portions of the unauthenticated customer-facing site with React, TypeScript, Next.js, and Node.js (deployed on Vercel).</li>
-                  </ul>
+              <div class="px-5 pb-5" data-gate-role="asana">
+                <div class="gated-wrap pt-3 border-t" style="border-color: var(--border);">
+                  <div class="gated-dummy text-sm space-y-2 leading-relaxed" style="color: var(--ink-muted);">
+                    <p class="text-xs italic">Web Platform &amp; Tooling</p>
+                    <ul class="list-disc pl-5 space-y-1.5">
+                      <li>Modernized core web surfaces with React, TypeScript, Next.js, and Node.js.</li>
+                      <li>Built internal editing and internationalization workflows for global teams.</li>
+                    </ul>
+                  </div>
+                  <div class="gated-overlay">
+                    <button type="button" data-open-unlock class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background-color: var(--paper-card); border-color: var(--border); color: var(--terracotta);">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      Unlock details
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -519,13 +579,20 @@
           </button>
           <div class="acc-panel">
             <div class="acc-panel-inner">
-              <div class="px-5 pb-5">
-                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-                  <ul class="list-disc pl-5 space-y-1.5">
-                    <li>Created and led the Enterprise Tag Management team (4 engineers), owning a cross-functional platform and federated cross-LOB repo.</li>
-                    <li>Spearheaded AB-Testing on the Homepage/Digital Experimentation team — rebuilt the contracted tool in-house (Angular/Node/MongoDB POC) and set company-wide standards.</li>
-                    <li>Built customer-facing front-end apps and a real-time Node/Express/Socket.io dashboard consuming Kafka topics.</li>
-                  </ul>
+              <div class="px-5 pb-5" data-gate-role="capitalone">
+                <div class="gated-wrap pt-3 border-t" style="border-color: var(--border);">
+                  <div class="gated-dummy text-sm space-y-2 leading-relaxed" style="color: var(--ink-muted);">
+                    <ul class="list-disc pl-5 space-y-1.5">
+                      <li>Led cross-functional platform engineering and enterprise experimentation tooling.</li>
+                      <li>Built customer-facing web apps and real-time streaming dashboards.</li>
+                    </ul>
+                  </div>
+                  <div class="gated-overlay">
+                    <button type="button" data-open-unlock class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background-color: var(--paper-card); border-color: var(--border); color: var(--terracotta);">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      Unlock details
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -547,16 +614,53 @@
           </button>
           <div class="acc-panel">
             <div class="acc-panel-inner">
-              <div class="px-5 pb-5">
-                <div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-                  <ul class="list-disc pl-5 space-y-1.5">
-                    <li>First engineer in Qubit’s West Coast office; hired, led, and mentored engineers collaborating with London and New York teams.</li>
-                    <li>Sonoma State University — B.S. in Chemistry, minors in Astronomy &amp; Sociology (2013). AWS Solutions Architect – Associate (2024).</li>
-                  </ul>
+              <div class="px-5 pb-5" data-gate-role="qubit">
+                <div class="gated-wrap pt-3 border-t" style="border-color: var(--border);">
+                  <div class="gated-dummy text-sm space-y-2 leading-relaxed" style="color: var(--ink-muted);">
+                    <ul class="list-disc pl-5 space-y-1.5">
+                      <li>Early engineering hire building and mentoring distributed frontend teams.</li>
+                      <li>Education &amp; certifications details.</li>
+                    </ul>
+                  </div>
+                  <div class="gated-overlay">
+                    <button type="button" data-open-unlock class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background-color: var(--paper-card); border-color: var(--border); color: var(--terracotta);">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      Unlock details
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT DEMOS (Gated Photo & Video Evidence) -->
+    <section id="project-demos" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Project Evidence</h2>
+        <button id="header-unlock-btn" type="button" data-open-unlock class="text-xs font-mono-clean underline underline-offset-4 cursor-pointer focus:outline-none" style="color: var(--ink-faint);">
+          Unlock portfolio
+        </button>
+      </div>
+
+      <div id="project-demos-body" class="rounded-xl border p-5 theme-card gated-wrap" style="border-color: var(--border);">
+        <div class="gated-dummy grid sm:grid-cols-2 gap-4">
+          <div class="rounded-lg border p-4 space-y-2" style="border-color: var(--border); background-color: var(--pill-bg);">
+            <div class="aspect-video rounded bg-black/10"></div>
+            <div class="h-3 w-2/3 rounded bg-black/10"></div>
+          </div>
+          <div class="rounded-lg border p-4 space-y-2" style="border-color: var(--border); background-color: var(--pill-bg);">
+            <div class="aspect-video rounded bg-black/10"></div>
+            <div class="h-3 w-1/2 rounded bg-black/10"></div>
+          </div>
+        </div>
+        <div class="gated-overlay">
+          <button type="button" data-open-unlock class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background-color: var(--paper-card); border-color: var(--border); color: var(--terracotta);">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Unlock project demos &amp; screenshots
+          </button>
         </div>
       </div>
     </section>
@@ -689,73 +793,30 @@
       </div>
     </section>
 
-    <!-- COMMON INTERVIEW QUESTIONS -->
+    <!-- COMMON INTERVIEW QUESTIONS (Gated) -->
     <section id="interview-questions" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
       <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Common Interview Questions</h2>
 
-      <div class="space-y-3">
-        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
-          <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
-            <span class="font-semibold text-sm sm:text-base">What have you been working on lately?</span>
-            <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
-          </button>
-          <div class="acc-panel">
-            <div class="acc-panel-inner">
-              <div class="px-5 pb-5">
-                <p class="pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-                  Written answer coming soon.
-                </p>
-              </div>
-            </div>
+      <div id="faq-gated-body" class="rounded-xl border p-5 theme-card gated-wrap" style="border-color: var(--border);">
+        <div class="gated-dummy space-y-3">
+          <div class="rounded-lg border p-3.5 flex items-center justify-between" style="border-color: var(--border); background-color: var(--pill-bg);">
+            <div class="h-3.5 w-3/5 rounded bg-black/15"></div>
+            <span class="text-xs font-mono-clean">›</span>
+          </div>
+          <div class="rounded-lg border p-3.5 flex items-center justify-between" style="border-color: var(--border); background-color: var(--pill-bg);">
+            <div class="h-3.5 w-2/3 rounded bg-black/15"></div>
+            <span class="text-xs font-mono-clean">›</span>
+          </div>
+          <div class="rounded-lg border p-3.5 flex items-center justify-between" style="border-color: var(--border); background-color: var(--pill-bg);">
+            <div class="h-3.5 w-1/2 rounded bg-black/15"></div>
+            <span class="text-xs font-mono-clean">›</span>
           </div>
         </div>
-
-        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
-          <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
-            <span class="font-semibold text-sm sm:text-base">What are you looking for in your next role?</span>
-            <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
+        <div class="gated-overlay">
+          <button type="button" data-open-unlock class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background-color: var(--paper-card); border-color: var(--border); color: var(--terracotta);">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Unlock interview Q&amp;A
           </button>
-          <div class="acc-panel">
-            <div class="acc-panel-inner">
-              <div class="px-5 pb-5">
-                <p class="pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-                  Written answer coming soon.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
-          <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
-            <span class="font-semibold text-sm sm:text-base">Would you be willing to relocate or work in-office?</span>
-            <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
-          </button>
-          <div class="acc-panel">
-            <div class="acc-panel-inner">
-              <div class="px-5 pb-5">
-                <p class="pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-                  Written answer coming soon.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
-          <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
-            <span class="font-semibold text-sm sm:text-base">What is your compensation range?</span>
-            <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
-          </button>
-          <div class="acc-panel">
-            <div class="acc-panel-inner">
-              <div class="px-5 pb-5">
-                <p class="pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">
-                  Written answer coming soon.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -764,7 +825,7 @@
     <footer class="pt-8 border-t flex flex-wrap items-center justify-between gap-4 text-xs" style="border-color: var(--border); color: var(--ink-faint);">
       <div>Eden Mazzola · <a href="mailto:mazzolaeden@gmail.com" class="underline underline-offset-4 hover:text-[#AE472F]">mazzolaeden@gmail.com</a></div>
       <div class="flex items-center gap-4">
-        <a href="Eden-Mazzola-Resume.pdf" download="Eden-Mazzola-Resume.pdf" class="hover:text-[#AE472F]">Resume</a>
+        <a id="footer-resume-link" href="/api/resume" download="Eden-Mazzola-Resume.pdf" class="hover:text-[#AE472F]">Resume</a>
         <a href="https://venividieden.com/" target="_blank" class="hover:text-[#AE472F]">Veni Vidi Eden</a>
         <a href="https://instagram.com/edenmazzola/" target="_blank" class="hover:text-[#AE472F]">Instagram</a>
         <a href="https://bojackeden.com/posts/" target="_blank" class="hover:text-[#AE472F]">Archive</a>
@@ -772,6 +833,29 @@
     </footer>
 
   </main>
+
+  <!-- Access Code Modal -->
+  <div id="unlock-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+    <div id="unlock-card" class="w-full max-w-sm rounded-2xl border p-6 theme-card shadow-xl space-y-4" style="border-color: var(--border);">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-mono-clean uppercase tracking-widest" style="color: var(--terracotta);">Private Portfolio</p>
+          <h3 class="font-serif-display text-xl font-semibold mt-0.5">Enter access code</h3>
+        </div>
+        <button id="unlock-close" type="button" aria-label="Close" class="text-sm font-mono-clean px-2 py-0.5 rounded border cursor-pointer" style="border-color: var(--border); color: var(--ink-faint);">×</button>
+      </div>
+      <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+        Work history details, resume download, project demos, and interview Q&amp;A are gated. Enter your code or use the invite link I sent you.
+      </p>
+      <form id="unlock-form" class="space-y-3">
+        <input id="unlock-input" type="password" autocomplete="off" placeholder="Access code" class="w-full px-3.5 py-2 rounded-lg border text-sm focus:outline-none" style="background-color: var(--paper); border-color: var(--border); color: var(--ink);" />
+        <p id="unlock-error" class="hidden text-xs" style="color: var(--terracotta);">That code didn't match. Try again.</p>
+        <button type="submit" class="w-full py-2 rounded-lg text-xs font-medium text-white cursor-pointer transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
+          Unlock
+        </button>
+      </form>
+    </div>
+  </div>
 
   <script>
     // Slide-open inline story drawers
@@ -1078,6 +1162,12 @@
         }
         triggers.forEach(t => t.classList.toggle('active', t.dataset.drawer === key));
         drawer.classList.add('open');
+        if (window.innerWidth < 640) {
+          setTimeout(() => {
+            const top = drawer.getBoundingClientRect().top + window.scrollY - 68;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }, 80);
+        }
       });
     });
 
@@ -1568,9 +1658,11 @@
       });
     })();
 
-    // Morphing Resume download button -> Downloaded ✓
+    // Morphing Resume download button -> Downloaded ✓ (gated until unlocked)
+    let isPortfolioUnlocked = false;
     (function initResumeMorph() {
       const btn = document.getElementById('resume-dl-btn');
+      const footerResume = document.getElementById('footer-resume-link');
       const defEl = document.getElementById('resume-dl-default');
       const doneEl = document.getElementById('resume-dl-done');
       if (!btn || !defEl || !doneEl) return;
@@ -1592,11 +1684,186 @@
         setTimeout(() => { btn.style.width = 'auto'; }, 290);
       }
 
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        if (!isPortfolioUnlocked) {
+          e.preventDefault();
+          window.openUnlockModal && window.openUnlockModal();
+          return;
+        }
         if (downloaded) return;
         downloaded = true;
         morphTo(true);
       });
+
+      footerResume?.addEventListener('click', (e) => {
+        if (!isPortfolioUnlocked) {
+          e.preventDefault();
+          window.openUnlockModal && window.openUnlockModal();
+        }
+      });
+    })();
+
+    // Server-verified Portfolio Gate (modal + ?access=spider79 or ?spider79)
+    (function initPortfolioGate() {
+      const modal = document.getElementById('unlock-modal');
+      const card = document.getElementById('unlock-card');
+      const form = document.getElementById('unlock-form');
+      const input = document.getElementById('unlock-input');
+      const errEl = document.getElementById('unlock-error');
+      const closeBtn = document.getElementById('unlock-close');
+
+      function openModal() {
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        errEl?.classList.add('hidden');
+        setTimeout(() => input?.focus(), 40);
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      window.openUnlockModal = openModal;
+
+      async function lockPortfolio() {
+        await fetch('/api/unlock', { method: 'DELETE' });
+        window.location.reload();
+      }
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-open-unlock]');
+        if (!trigger) return;
+        if (trigger.id === 'header-unlock-btn' && isPortfolioUnlocked) {
+          lockPortfolio();
+          return;
+        }
+        openModal();
+      });
+      closeBtn?.addEventListener('click', closeModal);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      function applyUnlockedContent(content) {
+        isPortfolioUnlocked = true;
+        document.getElementById('resume-lock-icon')?.classList.add('hidden');
+        document.getElementById('resume-dl-icon')?.classList.remove('hidden');
+        const headerUnlock = document.getElementById('header-unlock-btn');
+        if (headerUnlock) headerUnlock.textContent = 'Lock view';
+
+        if (content.experienceDetails) {
+          Object.entries(content.experienceDetails).forEach(([key, data]) => {
+            const el = document.querySelector(`[data-gate-role="${key}"]`);
+            if (!el) return;
+            const sub = data.subtitle
+              ? `<p class="text-xs italic" style="color: var(--ink-faint);">${data.subtitle}</p>`
+              : '';
+            const lis = (data.bullets || []).map(b => `<li>${b}</li>`).join('');
+            el.innerHTML = `<div class="pt-3 border-t text-sm space-y-2 leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">${sub}<ul class="list-disc pl-5 space-y-1.5">${lis}</ul></div>`;
+          });
+        }
+
+        const faqBody = document.getElementById('faq-gated-body');
+        if (faqBody && content.faqItems) {
+          faqBody.className = 'space-y-3';
+          faqBody.removeAttribute('style');
+          faqBody.innerHTML = content.faqItems.map(item => `
+            <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
+              <button type="button" class="acc-trigger w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
+                <span class="font-semibold text-sm sm:text-base">${item.question}</span>
+                <span class="chevron text-xs font-mono-clean shrink-0" style="color: var(--ink-faint);">›</span>
+              </button>
+              <div class="acc-panel">
+                <div class="acc-panel-inner">
+                  <div class="px-5 pb-5">
+                    <p class="pt-3 border-t text-sm leading-relaxed" style="border-color: var(--border); color: var(--ink-muted);">${item.answer}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+          faqBody.querySelectorAll('.acc-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+              btn.closest('.acc-item')?.classList.toggle('open');
+            });
+          });
+        }
+
+        const demosBody = document.getElementById('project-demos-body');
+        if (demosBody && content.projectDemos) {
+          demosBody.classList.remove('gated-wrap');
+          demosBody.innerHTML = content.projectDemos.map(d => `
+            <div class="space-y-1.5">
+              <h3 class="font-semibold text-sm">${d.title}</h3>
+              <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">${d.caption}</p>
+            </div>
+          `).join('');
+        }
+        closeModal();
+      }
+
+      async function tryUnlockWithCode(code) {
+        const res = await fetch('/api/unlock', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (data.unlocked && data.content) {
+          applyUnlockedContent(data.content);
+          return true;
+        }
+        return false;
+      }
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = (input?.value || '').trim();
+        if (!code) return;
+        const ok = await tryUnlockWithCode(code);
+        if (!ok) {
+          errEl?.classList.remove('hidden');
+          card?.classList.remove('shake');
+          void card?.offsetWidth;
+          card?.classList.add('shake');
+        }
+      });
+
+      // Auto-unlock via ?access=spider79 or ?spider79, or ?lock to reset cookie
+      (async function bootstrapGate() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('lock')) {
+          window.history.replaceState({}, '', window.location.pathname + window.location.hash);
+          await fetch('/api/unlock', { method: 'DELETE' });
+          return;
+        }
+        let queryCode = params.get('access') || params.get('code');
+        if (!queryCode) {
+          for (const [k, v] of params.entries()) {
+            if (v === '' && k) { queryCode = k; break; }
+          }
+        }
+        if (queryCode) {
+          const cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState({}, '', cleanUrl);
+          const ok = await tryUnlockWithCode(queryCode);
+          if (ok) return;
+        }
+        try {
+          const res = await fetch('/api/unlock');
+          if (res.ok) {
+            const data = await res.json();
+            if (data.unlocked && data.content) applyUnlockedContent(data.content);
+          }
+        } catch {}
+      })();
     })();
 
     // Smooth accordion toggle for Experience roles
