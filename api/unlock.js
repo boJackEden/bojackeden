@@ -72,15 +72,45 @@ const PRIVATE_CONTENT = {
     }
   },
   faqItems: [
-    { question: 'What have you been working on lately?', answer: 'Written answer coming soon.' },
-    { question: 'What are you looking for in your next role?', answer: 'Written answer coming soon.' },
+    {
+      question: 'How has AI changed the way you work?',
+      answer: `I've shifted from spending most of my time writing and debugging code to reviewing, directing, and orchestrating AI-generated work. I spend more time thinking about architecture, writing and reviewing technical specs, challenging assumptions, and ensuring that all the pieces of a system fit together. The increase in leverage is enormous: features that might have taken me an entire quarter two years ago can now be developed and deployed in a couple of weeks.
+
+Having AI as a private tutor has also allowed me to expand into areas like database architecture, infrastructure, and security that previously would have required considerably more ramp-up time.
+
+I'm also spending more time building the guardrails and workflows that allow others to work independently. For example, I taught our designer the Git/GitHub workflow so they could own and deploy our static marketing site without needing engineering oversight.
+
+I'm an enthusiastic adopter of AI, but I'm deliberate about where I draw the line. I review the code that gets merged, don't give agents direct database write or SQL execution access, and don't delegate personal communication to agents. I embrace automation but do not abdicate responsibility. If something breaks, I cannot blame my agent.`
+    },
+    {
+      question: 'What have you been working on lately?',
+      answer: `Over the last six months, I've owned a number of substantial projects. Two examples, Activities and the Teen Wall, represent roughly 20% of my work during that time.
+
+Both are part of a larger effort to improve teen retention. Our data shows that teens who onboard while a mentor is online are three times more likely to stay through their first seven days, and that teens who send at least five messages during that first week are much more likely to remain active after 30 days. These insights have shaped our product strategy: helping teens establish an early connection with their mentor, giving them reasons to return, and making those interactions more meaningful.
+
+Activities give teens and mentors a structured way to get to know each other through increasingly personal questions and answers. The Teen Wall gives teens something to engage with between conversations while giving mentors insight into their interests and a natural starting point for future conversations. Teens can personalize their walls with stickers, photos, music, books, and movies, with much of that content integrated through third-party APIs.
+
+The engineering spans the full stack. I built backend APIs, added new database tables and extended existing ones, and implemented server-sent events to synchronize the Teen Wall between the mobile app and mentor web dashboard in real time. The Teen Wall is built as a web experience embedded in the React Native app, allowing us to share the exact same components across mobile and web while maintaining consistency between two different technology stacks. This introduces additional considerations around WebView communication, performance, and state synchronization. I also designed a system for mentors to identify new activity across as many as 60 teens they support, and built a flexible framework for introducing and releasing new activities over time.
+
+My focus extends beyond delivering individual features. I look at the broader product goals, future-proof our implementations, use data to understand user behavior, and connect product decisions with the engineering systems needed to achieve measurable outcomes.`
+    },
+    {
+      question: 'What are you looking for in your next role?',
+      answer: `I'm looking for a role where I can have a meaningful impact on the product and the business. I'm a builder, and I work best in small, agile teams with ambitious goals, a high degree of autonomy, and a shared sense of ownership.
+
+I enjoy building products end to end, not just implementing isolated features or working through a backlog of tickets. I want to understand the business, contribute to product direction, make technical decisions, and take responsibility for getting things shipped. I particularly enjoy startup environments where the work has a direct impact on the company's success and everyone has skin in the game.
+
+I also value the responsibility that comes with ownership. In my current role, I independently manage our Apple and Google Play developer accounts, handle deployments and app releases, and make decisions about when changes are ready to ship. I like having that level of responsibility and staying close to everything that goes into production.
+
+Ultimately, I'm looking for a team that wants to build something meaningful, moves quickly, trusts its engineers, and gives them the ownership to make a difference.`
+    },
     { question: 'Would you be willing to relocate or work in-office?', answer: 'Written answer coming soon.' },
     { question: 'What is your compensation range?', answer: 'Written answer coming soon.' }
   ],
   projectDemos: [
     {
       title: 'Project Demos & Walkthroughs',
-      caption: 'Unlocked view — ready for your project screenshots, screen recordings, and architecture walkthroughs.'
+      caption: 'Coming soon'
     }
   ]
 };
