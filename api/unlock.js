@@ -66,8 +66,20 @@ const PRIVATE_CONTENT = {
     qubit: {
       subtitle: '',
       bullets: [
-        'First engineer in Qubit’s West Coast office; hired, led, and mentored engineers collaborating with London and New York teams.',
-        'Sonoma State University — B.S. in Chemistry, minors in Astronomy & Sociology (2013). AWS Solutions Architect – Associate (2024).'
+        'Built custom web experiences for enterprise clients with multi-million monthly traffic using JavaScript, HTML, CSS, and jQuery.',
+        'Created Node.js data and user-tracking applications along with custom data mappers.',
+        'First engineer in Qubit’s West Coast office; hired, led, and mentored engineers while collaborating with remote teams in London and New York.',
+        'Delivered technical presentations nationwide to prospective Qubit customers and partner engineering teams.'
+      ]
+    },
+    wolves: {
+      subtitle: '',
+      bullets: [
+        'Organized and executed concerts and live events, and booked and participated in 25+ national tours.',
+        'Negotiated album contracts between bands and record labels.',
+        'Developed and led brand recognition and concert advertising campaigns.',
+        'Built a national network of bookers, promoters, bands, bar managers, and club owners from scratch.',
+        'Contract Engineer: built websites and custom web applications for small businesses and independent clients while transitioning full-time into software engineering.'
       ]
     }
   },
@@ -104,8 +116,28 @@ I also value the responsibility that comes with ownership. In my current role, I
 
 Ultimately, I'm looking for a team that wants to build something meaningful, moves quickly, trusts its engineers, and gives them the ownership to make a difference.`
     },
-    { question: 'Would you be willing to relocate or work in-office?', answer: 'Written answer coming soon.' },
-    { question: 'What is your compensation range?', answer: 'Written answer coming soon.' }
+    {
+      question: 'Would you be willing to relocate or work in-office?',
+      answer: `It depends on the opportunity. I've been location-independent since well before the pandemic, and I wouldn't want my preferred working arrangement to stand in the way of being part of something exciting.
+
+I've worked extremely well with distributed teams throughout my career. Every position I've held has required me to work across coasts or internationally, at least part of the time. Those experiences have shaped how I approach work: prioritizing communication, ownership, and results over hours logged or physical presence.
+
+Even though I don't live in New York, my current role has taken me there multiple times this year, sometimes for weeks at a time, working shoulder to shoulder with my team and grinding through big projects. I spend much of the year working from my apartment in Italy, and I also have a home base in the Bay Area. I'm happy to travel and spend extended periods working alongside the team when it makes sense.
+
+Ultimately, I care about what we're building and what we accomplish. I'm willing to put in the blood, sweat, and tears to make something successful. I want to work somewhere that values that kind of commitment, trusts people to get the job done, and measures them by their contributions rather than where they sit.
+
+The short answer is: let's talk about it.`
+    },
+    {
+      question: 'What is your compensation range?',
+      answer: `I'm looking for compensation that reflects my experience and the value I bring, but I'm not particularly interested in optimizing for salary alone. The team, product, opportunity for ownership, and potential upside all factor into the equation. I'm open to different compensation structures, particularly when there's meaningful equity and an opportunity to build something significant. I wouldn't let a difference in compensation stand in the way of being part of something really exciting.
+
+I'm thoughtful about the overall compensation and lifestyle tradeoffs, but there's no single number that makes or breaks an opportunity.`
+    },
+    {
+      question: 'Are you authorized to work in the U.S.?',
+      answer: 'Yes, I currently hold a U.S. passport and an Italian passport and I am eligible to work in the U.S. and the E.U.'
+    }
   ],
   projectDemos: [
     {

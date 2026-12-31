@@ -442,17 +442,22 @@
     <section id="work" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
       <div class="flex items-center justify-between gap-4">
         <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Experience</h2>
-        <a id="resume-dl-btn" href="/api/resume" download="Eden-Mazzola-Resume.pdf" class="inline-flex items-center justify-center rounded-md text-xs font-medium text-white overflow-hidden transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
-          <span id="resume-dl-default" class="inline-flex items-center gap-1.5 px-3 py-1 whitespace-nowrap">
-            <svg id="resume-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            <span>Resume</span>
-            <svg id="resume-dl-icon" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          </span>
-          <span id="resume-dl-done" class="hidden items-center gap-1.5 px-3 py-1 whitespace-nowrap">
-            Downloaded
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </span>
-        </a>
+        <div class="flex items-center gap-3">
+          <button id="header-unlock-btn" type="button" data-open-unlock class="text-xs font-mono-clean underline underline-offset-4 cursor-pointer focus:outline-none" style="color: var(--ink-faint);">
+            Unlock portfolio
+          </button>
+          <a id="resume-dl-btn" href="/api/resume" download="Eden-Mazzola-Resume.pdf" class="inline-flex items-center justify-center rounded-md text-xs font-medium text-white overflow-hidden transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
+            <span id="resume-dl-default" class="inline-flex items-center gap-1.5 px-3 py-1 whitespace-nowrap">
+              <svg id="resume-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>Resume</span>
+              <svg id="resume-dl-icon" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </span>
+            <span id="resume-dl-done" class="hidden items-center gap-1.5 px-3 py-1 whitespace-nowrap">
+              Downloaded
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+          </a>
+        </div>
       </div>
 
       <div class="space-y-3">
@@ -599,16 +604,16 @@
           </div>
         </div>
 
-        <!-- Qubit & Early -->
+        <!-- Qubit -->
         <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
           <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
             <div>
-              <span class="font-semibold text-base">Front-End Engineer &amp; Contract</span>
+              <span class="font-semibold text-base">Front-End Engineer</span>
               <span class="hidden sm:inline mx-1.5" style="color: var(--ink-faint);">·</span>
-              <span class="block sm:inline font-medium text-sm sm:text-base" style="color: var(--terracotta);">Qubit / Self-Employed</span>
+              <span class="block sm:inline font-medium text-sm sm:text-base" style="color: var(--terracotta);">Qubit</span>
             </div>
             <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
-              <span class="sm:w-28 sm:text-right">2013 – 2016</span>
+              <span class="sm:w-28 sm:text-right">2014 – 2016</span>
               <span class="chevron inline-block">›</span>
             </div>
           </button>
@@ -618,8 +623,43 @@
                 <div class="gated-wrap pt-3 border-t" style="border-color: var(--border);">
                   <div class="gated-dummy text-sm space-y-2 leading-relaxed" style="color: var(--ink-muted);">
                     <ul class="list-disc pl-5 space-y-1.5">
-                      <li>Early engineering hire building and mentoring distributed frontend teams.</li>
-                      <li>Education &amp; certifications details.</li>
+                      <li>Built enterprise web experiences and Node.js tracking applications for high-traffic clients.</li>
+                      <li>First West Coast engineer; hired and mentored teams across SF, London, and New York.</li>
+                    </ul>
+                  </div>
+                  <div class="gated-overlay">
+                    <button type="button" data-open-unlock class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border shadow-sm cursor-pointer transition-transform hover:scale-[1.02]" style="background-color: var(--paper-card); border-color: var(--border); color: var(--terracotta);">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                      Unlock details
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- A Pack of Wolves Productions / Contract Engineer -->
+        <div class="acc-item rounded-xl border theme-card hover-lift overflow-hidden" style="border-color: var(--border);">
+          <button type="button" class="acc-trigger w-full p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 cursor-pointer focus:outline-none">
+            <div>
+              <span class="font-semibold text-base">Owner</span>
+              <span class="hidden sm:inline mx-1.5" style="color: var(--ink-faint);">·</span>
+              <span class="block sm:inline font-medium text-sm sm:text-base" style="color: var(--terracotta);">A Pack of Wolves Productions</span>
+            </div>
+            <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">
+              <span class="sm:w-28 sm:text-right">2009 – 2013</span>
+              <span class="chevron inline-block">›</span>
+            </div>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-panel-inner">
+              <div class="px-5 pb-5" data-gate-role="wolves">
+                <div class="gated-wrap pt-3 border-t" style="border-color: var(--border);">
+                  <div class="gated-dummy text-sm space-y-2 leading-relaxed" style="color: var(--ink-muted);">
+                    <ul class="list-disc pl-5 space-y-1.5">
+                      <li>Booked national tours, negotiated label contracts, and ran concert advertising campaigns.</li>
+                      <li>Built websites and custom web applications for independent clients.</li>
                     </ul>
                   </div>
                   <div class="gated-overlay">
@@ -636,13 +676,10 @@
       </div>
     </section>
 
-    <!-- PROJECT DEMOS (Gated Photo & Video Evidence) -->
+    <!-- PROJECT DEMOS (Gated Photo & Video Evidence — commented out until ready)
     <section id="project-demos" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
       <div class="flex items-center justify-between gap-4">
         <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Project Evidence</h2>
-        <button id="header-unlock-btn" type="button" data-open-unlock class="text-xs font-mono-clean underline underline-offset-4 cursor-pointer focus:outline-none" style="color: var(--ink-faint);">
-          Unlock portfolio
-        </button>
       </div>
 
       <div id="project-demos-body" class="rounded-xl border p-5 theme-card gated-wrap" style="border-color: var(--border);">
@@ -664,6 +701,7 @@
         </div>
       </div>
     </section>
+    -->
 
     <!-- HOW I WORK (Animated Expandable Cards) -->
     <section id="how-i-work" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
@@ -687,7 +725,7 @@
             <span class="hiw-close hidden text-xs font-mono-clean shrink-0 px-1.5 py-0.5 rounded border" style="border-color: var(--border); color: var(--ink-faint);">×</span>
           </div>
           <p class="hiw-body line-clamp-2 text-sm leading-relaxed" style="color: var(--ink-muted);">
-            It is a paradox but I have found it to be true. Some of those whom's throats I have been at are now my closest friends. I don't quite know why. Maybe because apologizing later requires a significant amount of vulnerability. Maybe because we get a glimpse into someone's psyche when they are angry, IDK. But don't be afraid of conflict, don't be afraid of getting upset and speaking your mind, and be equally fearless of apologizing and hugging it out.
+            It is a paradox but I have found it to be true. Some of those whose throats I have been at are now my closest friends. I don't quite know why. Maybe because apologizing later requires a significant amount of vulnerability. Maybe because we get a glimpse into someone's psyche when they are angry, IDK. But don't be afraid of conflict, don't be afraid of getting upset and speaking your mind, and be equally fearless of apologizing and hugging it out.
           </p>
           <span class="hiw-more mt-auto pt-2 text-[11px] font-mono-clean" style="color: var(--terracotta);">Read ›</span>
         </button>
