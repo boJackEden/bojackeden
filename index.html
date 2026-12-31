@@ -337,7 +337,7 @@
             Email
           </button>
           <button id="email-copy-btn" type="button" aria-label="Copy email address" title="Copy email" class="hidden items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 whitespace-nowrap cursor-pointer focus:outline-none hover:bg-white/10 transition-colors">
-            <span class="font-mono-clean text-[11px] sm:text-xs text-white">mazzolaeden@gmail.com</span>
+            <span class="font-mono-clean text-[11px] sm:text-xs text-white">hello@edenmazzola.com</span>
             <svg id="email-copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <svg id="email-check-icon" class="hidden" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </button>
@@ -878,7 +878,7 @@
 
     <!-- FOOTER -->
     <footer class="pt-8 border-t flex flex-wrap items-center justify-between gap-4 text-xs" style="border-color: var(--border); color: var(--ink-faint);">
-      <div>Eden Mazzola · <a href="mailto:mazzolaeden@gmail.com" class="underline underline-offset-4 hover:text-[#AE472F]">mazzolaeden@gmail.com</a></div>
+      <div>Eden Mazzola · <a href="mailto:hello@edenmazzola.com" class="underline underline-offset-4 hover:text-[#AE472F]">hello@edenmazzola.com</a></div>
       <div class="flex items-center gap-4">
         <a id="footer-resume-link" href="/api/resume" download="Eden-Mazzola-Resume.pdf" class="hover:text-[#AE472F]">Resume</a>
         <a href="https://venividieden.com/" target="_blank" class="hover:text-[#AE472F]">Veni Vidi Eden</a>
@@ -1694,7 +1694,7 @@
       copyBtn.addEventListener('click', async (e) => {
         e.stopPropagation();
         try {
-          await navigator.clipboard.writeText('mazzolaeden@gmail.com');
+          await navigator.clipboard.writeText('hello@edenmazzola.com');
         } catch (_) {}
         clearTimeout(copyTimer);
         copyIcon?.classList.add('hidden');
