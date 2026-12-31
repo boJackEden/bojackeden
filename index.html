@@ -442,22 +442,17 @@
     <section id="work" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
       <div class="flex items-center justify-between gap-4">
         <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Experience</h2>
-        <div class="flex items-center gap-3">
-          <button id="header-unlock-btn" type="button" data-open-unlock class="text-xs font-mono-clean underline underline-offset-4 cursor-pointer focus:outline-none" style="color: var(--ink-faint);">
-            Unlock portfolio
-          </button>
-          <a id="resume-dl-btn" href="/api/resume" download="Eden-Mazzola-Resume.pdf" class="inline-flex items-center justify-center rounded-md text-xs font-medium text-white overflow-hidden transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
-            <span id="resume-dl-default" class="inline-flex items-center gap-1.5 px-3 py-1 whitespace-nowrap">
-              <svg id="resume-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-              <span>Resume</span>
-              <svg id="resume-dl-icon" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            </span>
-            <span id="resume-dl-done" class="hidden items-center gap-1.5 px-3 py-1 whitespace-nowrap">
-              Downloaded
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-            </span>
-          </a>
-        </div>
+        <a id="resume-dl-btn" href="/api/resume" download="Eden-Mazzola-Resume.pdf" class="inline-flex items-center justify-center rounded-md text-xs font-medium text-white overflow-hidden transition-opacity hover:opacity-90" style="background-color: var(--terracotta);">
+          <span id="resume-dl-default" class="inline-flex items-center gap-1.5 px-3 py-1 whitespace-nowrap">
+            <svg id="resume-lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Resume</span>
+            <svg id="resume-dl-icon" class="hidden" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </span>
+          <span id="resume-dl-done" class="hidden items-center gap-1.5 px-3 py-1 whitespace-nowrap">
+            Downloaded
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+        </a>
       </div>
 
       <div class="space-y-3">
@@ -675,24 +670,25 @@
         </div>
       </div>
 
-      <!-- Education & Certifications (Public) -->
-      <div class="pt-2 space-y-2.5">
-        <div class="text-[11px] font-semibold uppercase tracking-[0.12em]" style="color: var(--terracotta);">Education &amp; Certifications</div>
-        <div class="rounded-xl border p-4 sm:p-5 theme-card space-y-2.5 text-sm" style="border-color: var(--border);">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <div>
-              <span class="font-semibold">Sonoma State University</span>
-              <span class="hidden sm:inline mx-1.5" style="color: var(--ink-faint);">·</span>
-              <span class="block sm:inline text-xs sm:text-sm" style="color: var(--ink-muted);">B.S. in Chemistry, minors in Astronomy &amp; Sociology</span>
-            </div>
-            <span class="text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">2013</span>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS (Public) -->
+    <section id="education" class="space-y-6 pt-4 border-t" style="border-color: var(--border);">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.14em]" style="color: var(--terracotta);">Education &amp; Certifications</h2>
+      <div class="space-y-2 text-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2">
+          <div>
+            <span class="font-semibold">Sonoma State University</span>
+            <span class="hidden sm:inline mx-1.5" style="color: var(--ink-faint);">·</span>
+            <span class="block sm:inline text-xs sm:text-sm" style="color: var(--ink-muted);">B.S. in Chemistry, minors in Astronomy &amp; Sociology</span>
           </div>
-          <div class="pt-2.5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-1" style="border-color: var(--border);">
-            <div>
-              <span class="font-semibold">AWS Solutions Architect – Associate</span>
-            </div>
-            <span class="text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">2024</span>
+          <span class="text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">2013</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2">
+          <div>
+            <span class="font-semibold">AWS Solutions Architect – Associate</span>
           </div>
+          <span class="text-xs font-mono-clean tabular-nums shrink-0" style="color: var(--ink-faint);">2024</span>
         </div>
       </div>
     </section>
